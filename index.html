@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>탄탄 주택 체크리스트 v2</title>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --font-sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --bg:#f2eee4;
+  --bg-2:#fbf8f1;
+  --bg-3:#efe9db;
+  --bg-blur:rgba(242,238,228,.86);
+  --ink:#1e2a35;
+  --ink-2:#51606c;
+  --ink-3:#8b9187;
+  --line:#ddd4c2;
+  --line-2:#c8bda7;
+  --terra:#ae5038;
+  --terra-deep:#8c3d29;
+  --terra-soft:#f3e1d7;
+  --blue:#2b4a6b;
+  --blue-soft:#e5ebf1;
+  --ok:#3a7054;
+  --ok-soft:#e0ece2;
+  --warn:#a2661c;
+  --warn-soft:#f7ead4;
+  --grid:rgba(43,74,107,.07);
+  --shadow:0 1px 2px rgba(30,42,53,.05),0 10px 26px -14px rgba(30,42,53,.28);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111519;
+    --bg-2:#191f25;
+    --bg-3:#1f262d;
+    --bg-blur:rgba(17,21,25,.86);
+    --ink:#eae5da;
+    --ink-2:#aab2b8;
+    --ink-3:#78828a;
+    --line:#29323a;
+    --line-2:#3a454f;
+    --terra:#d87357;
+    --terra-deep:#e58a70;
+    --terra-soft:#34221c;
+    --blue:#8aabcd;
+    --blue-soft:#1b2733;
+    --ok:#74b28b;
+    --ok-soft:#1b2b22;
+    --warn:#d0a260;
+    --warn-soft:#2c2517;
+    --grid:rgba(138,171,205,.08);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111519;
+  --bg-2:#191f25;
+  --bg-3:#1f262d;
+  --bg-blur:rgba(17,21,25,.86);
+  --ink:#eae5da;
+  --ink-2:#aab2b8;
+  --ink-3:#78828a;
+  --line:#29323a;
+  --line-2:#3a454f;
+  --terra:#d87357;
+  --terra-deep:#e58a70;
+  --terra-soft:#34221c;
+  --blue:#8aabcd;
+  --blue-soft:#1b2733;
+  --ok:#74b28b;
+  --ok-soft:#1b2b22;
+  --warn:#d0a260;
+  --warn-soft:#2c2517;
+  --grid:rgba(138,171,205,.08);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.8);
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.58;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(98px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px,26px 26px,130px 130px,130px 130px;
+  opacity:.75;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+a{color:var(--terra-deep);text-decoration:none;border-bottom:1px solid var(--line-2)}
+a:active{opacity:.7}
+.shell{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:0 18px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tiny{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+
+/* ---------- basis (적용 기준) ---------- */
+.src{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:0 13px}
+.src summary{list-style:none;cursor:pointer;padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
+.src summary::-webkit-details-marker{display:none}
+.src summary b{font-weight:600;color:var(--ink)}
+.src summary .chev{width:14px;height:14px;flex:none;color:var(--ink-3);transition:transform .2s}
+.src[open] summary .chev{transform:rotate(90deg)}
+.src[open] summary{border-bottom:1px solid var(--line)}
+.src ul{margin:9px 0 11px;padding-left:15px;font-size:11.5px;color:var(--ink-3);line-height:1.62}
+.src li{margin-bottom:4px}
+.src li b{color:var(--ink-2);font-weight:600}
+.src .note{margin:0 0 11px;font-size:11px;color:var(--ink-3);padding-top:8px;border-top:1px dashed var(--line)}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg-blur);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;flex:none;border-radius:10px;display:block;object-fit:cover;
+  box-shadow:0 0 0 1px rgba(30,42,53,.09),0 2px 6px -2px rgba(30,42,53,.25)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .mark{box-shadow:0 0 0 1px rgba(234,229,218,.16),0 2px 8px -2px rgba(0,0,0,.6)}
+}
+:root[data-theme="dark"] .mark{box-shadow:0 0 0 1px rgba(234,229,218,.16),0 2px 8px -2px rgba(0,0,0,.6)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:14.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+.icon-btn{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);
+  background:var(--bg-2);flex:none;
+}
+.icon-btn:active{background:var(--bg-3)}
+.icon-btn svg{width:17px;height:17px}
+.hp{display:flex;align-items:center;gap:9px;padding-bottom:9px}
+.hp-lbl{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);white-space:nowrap}
+.hbar{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.hbar span{display:block;height:100%;width:0;background:var(--terra);transition:width .32s ease}
+.hp b{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-2);font-weight:500;white-space:nowrap}
+
+/* ---------- hero cover ---------- */
+.hero{
+  position:relative;margin:0 0 18px;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line-2);background:var(--bg-3);box-shadow:var(--shadow);
+  isolation:isolate;
+}
+.hero img{
+  display:block;width:100%;height:min(170px,46vw);max-height:170px;
+  object-fit:cover;object-position:center 56%;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(10,15,20,.92) 0%,rgba(10,15,20,.76) 28%,rgba(10,15,20,.44) 55%,rgba(10,15,20,.10) 80%,rgba(10,15,20,0) 100%);
+}
+.hero-cap{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding:13px 15px 12px;display:flex;flex-direction:column;gap:3px;color:#fff;
+}
+.hero-kicker{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(0,0,0,.6);
+}
+.hero-cap b{
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;
+  word-break:keep-all;text-shadow:0 1px 10px rgba(0,0,0,.55);
+}
+.hero-spec{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;line-height:1.4;
+  font-variant-numeric:tabular-nums;color:rgba(255,255,255,.84);margin-top:1px;
+  text-shadow:0 1px 6px rgba(0,0,0,.55);
+}
+.hero-spec em{font-style:normal;color:#fff;font-weight:600}
+.hero-spec .d{color:rgba(255,255,255,.45);margin:0 5px}
+@media (max-width:360px){
+  .hero-cap{padding:11px 12px 10px}
+  .hero-cap b{font-size:12.5px}
+  .hero-spec{font-size:10px}
+}
+
+/* ---------- section head ---------- */
+.panel{display:none;padding-top:22px}
+.panel.active{display:block}
+.eyebrow{
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--terra);margin-bottom:6px;
+}
+.sec-head h1{font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.3}
+.lead{font-size:13.5px;color:var(--ink-2);margin-top:7px;max-width:56ch}
+.lead b{color:var(--ink);font-weight:600}
+.sec-head{margin-bottom:18px}
+
+/* ---------- partners intro banner ---------- */
+.biz-hero{
+  display:flex;align-items:center;gap:13px;min-width:0;
+  border:1px solid var(--ok);border-radius:var(--r);
+  background:linear-gradient(135deg,var(--ok-soft) 0%,var(--bg-2) 78%);
+  padding:13px 14px;margin:0 0 16px;box-shadow:var(--shadow);
+}
+.biz-hero .mascot{
+  width:56px;height:56px;flex:none;display:block;object-fit:cover;border-radius:16px;
+  box-shadow:0 0 0 1px rgba(30,42,53,.08),0 4px 12px -6px rgba(30,42,53,.45);
+}
+.biz-hero-txt{min-width:0}
+.biz-hero-txt .kicker{
+  display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ok);margin-bottom:3px;
+}
+.biz-hero-txt b{
+  display:block;font-size:13.5px;line-height:1.42;letter-spacing:-.025em;color:var(--ink);
+  word-break:keep-all;
+}
+.biz-hero-txt span.sub{
+  display:block;font-size:11.5px;line-height:1.5;color:var(--ink-2);margin-top:4px;word-break:keep-all;
+}
+
+/* ---------- progress block (tab1) ---------- */
+.prog-wrap{margin-top:14px}
+.prog{height:8px;border-radius:5px;background:var(--bg-3);border:1px solid var(--line);overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terra-deep),var(--terra));transition:width .3s ease}
+.prog-meta{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.pill{
+  margin-top:12px;display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);background:var(--bg-2);border-radius:100px;
+  padding:6px 13px;font-size:12px;color:var(--ink-2);
+}
+.pill[aria-pressed="true"]{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-deep)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+
+/* ---------- checklist ---------- */
+.stage{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);overflow:hidden;box-shadow:var(--shadow)}
+.stage-h{padding:16px 16px 13px;position:relative;background:var(--bg-2)}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stage-no{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-3)}
+.stage-h h2{font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.stage-sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.stage-prog{display:flex;align-items:center;gap:10px;margin-top:11px}
+.stage-bar{flex:1;height:3px;background:var(--bg-3);border-radius:2px;overflow:hidden}
+.stage-bar span{display:block;height:100%;width:0;background:var(--blue);transition:width .3s ease}
+.stage.done .stage-bar span{background:var(--ok)}
+.stage-cnt{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}
+.stage-cnt b{color:var(--ink-2);font-weight:600}
+.stamp{
+  display:none;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.22em;
+  color:var(--ok);border:1.5px solid var(--ok);border-radius:3px;padding:2px 5px;
+  transform:rotate(-5deg);opacity:.9;
+}
+.stage.done .stamp{display:inline-block}
+.stage.done .stage-cnt b{color:var(--ok)}
+.items{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line);background:var(--bg-2)}
+.item:last-child{border-bottom:0}
+.item-row{display:flex;align-items:flex-start;gap:11px;padding:12px 14px}
+.chk{
+  width:22px;height:22px;flex:none;margin-top:1px;border:1.6px solid var(--line-2);
+  border-radius:6px;background:var(--bg);position:relative;transition:background .15s,border-color .15s;
+}
+.chk::after{
+  content:"";position:absolute;left:6.5px;top:2.5px;width:6px;height:11px;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(40deg) scale(.6);opacity:0;transition:opacity .12s,transform .12s;
+}
+.item.done .chk{background:var(--terra);border-color:var(--terra)}
+.item.done .chk::after{opacity:1;transform:rotate(40deg) scale(1)}
+.item-main{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0;text-align:left;padding:0}
+.num{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);padding-top:3px;flex:none;width:26px}
+.txt{font-size:14px;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;flex:1}
+.chev{width:14px;height:14px;flex:none;margin-top:4px;color:var(--ink-3);transition:transform .2s}
+.item.open .chev{transform:rotate(90deg)}
+.item.done .txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-2);text-decoration-thickness:1px}
+.manual{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.item.open .manual{grid-template-rows:1fr}
+.manual-in{overflow:hidden;min-height:0}
+.manual-pad{padding:2px 14px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.m-head{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;padding-top:2px}
+.m-row{display:flex;gap:9px;border-radius:10px;padding:10px 11px;background:var(--blue-soft)}
+.m-row.warn{background:var(--warn-soft)}
+.m-lbl{
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;flex:none;
+  color:var(--blue);padding-top:2px;width:26px;
+}
+.m-row.warn .m-lbl{color:var(--warn)}
+.m-row p{font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+
+/* ---------- sub check (세부 점검) ---------- */
+.im-txt{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.im-txt .txt{flex:none;width:100%}
+.sub-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;line-height:1.5;
+  color:var(--ink-3);background:var(--bg-3);border:1px solid var(--line);
+  border-radius:100px;padding:2px 8px;white-space:nowrap;
+}
+.sub-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+.item.sub-full .sub-badge{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.item.sub-full .sub-badge::before{opacity:1}
+.m-sub{border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:9px 10px 8px}
+.m-sub-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 5px}
+.m-sub-h span{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.m-sub-h b{font-family:var(--font-mono);font-size:9.5px;font-weight:500;color:var(--ink-3)}
+.m-sub-h b.full{color:var(--ok)}
+.sub-list{display:flex;flex-direction:column;gap:1px}
+.sub-item{display:flex;align-items:flex-start;gap:9px;text-align:left;padding:7px 3px;border-radius:7px;transition:background .12s}
+.sub-item:active{background:var(--bg-3)}
+.sub-box{
+  width:18px;height:18px;flex:none;margin-top:1px;border:1.5px solid var(--line-2);
+  border-radius:5px;background:var(--bg-2);position:relative;
+}
+.sub-box::after{
+  content:"";position:absolute;left:5.2px;top:1.8px;width:4.5px;height:9px;
+  border-right:1.9px solid #fff;border-bottom:1.9px solid #fff;
+  transform:rotate(40deg) scale(.6);opacity:0;transition:opacity .12s,transform .12s;
+}
+.sub-item.on .sub-box{background:var(--blue);border-color:var(--blue)}
+.sub-item.on .sub-box::after{opacity:1;transform:rotate(40deg) scale(1)}
+.sub-txt{font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.sub-item.on .sub-txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-2);text-decoration-thickness:1px}
+.stage-subcnt{font-style:normal;color:var(--ink-3)}
+.stage-subcnt b{font-weight:500}
+.stage-cnt{white-space:nowrap;flex:none}
+.prog.sub{height:4px;margin-top:7px}
+.prog.sub span{background:linear-gradient(90deg,var(--blue),#5d86b0)}
+.prog-meta.sub{margin-top:4px}
+.prog-meta.sub b{font-weight:500}
+#clWrap.filtering .stage.full{display:none}
+
+/* ---------- cards & generic ---------- */
+.card{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);
+  padding:16px;box-shadow:var(--shadow);
+}
+.card h3{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.card p.body{font-size:13px;color:var(--ink-2);margin-top:5px}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  border-radius:11px;padding:12px 14px;font-size:14px;font-weight:600;letter-spacing:-.01em;
+  border:1px solid transparent;transition:transform .08s,background .15s;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+.btn.primary:active{background:var(--terra-deep)}
+.btn.ghost{background:var(--bg);border-color:var(--line-2);color:var(--ink)}
+.btn.small{width:auto;padding:8px 12px;font-size:12.5px;border-radius:9px}
+.btn.dark{background:var(--blue);color:#fff;border-color:var(--blue)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{flex:1}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;gap:14px}
+@media (min-width:820px){.calc{grid-template-columns:1fr 1fr;align-items:start}}
+.calc > *{min-width:0}
+.field + .field{margin-top:20px}
+.field-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.field-h label,.field-h span.lbl{font-size:12px;letter-spacing:.02em;color:var(--ink-2);font-weight:600}
+.field-h output{font-family:var(--font-mono);font-size:19px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;accent-color:var(--terra)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--bg-2);border:5px solid var(--terra);margin-top:-9px;box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg-2);border:5px solid var(--terra)}
+.range-ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);margin-top:-2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg-3);border:1px solid var(--line);border-radius:11px;padding:4px}
+.seg-btn{
+  border-radius:8px;padding:9px 4px;font-size:12px;font-weight:600;color:var(--ink-2);
+  border:1px solid transparent;line-height:1.25;word-break:keep-all;
+}
+.seg-btn[aria-pressed="true"]{background:var(--bg-2);border-color:var(--line-2);color:var(--terra-deep);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:8px;min-height:17px;line-height:1.45}
+.result{position:relative;overflow:hidden}
+.result::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--terra),var(--blue));
+}
+.big{font-family:var(--font-mono);font-size:30px;font-weight:600;letter-spacing:-.045em;line-height:1.15;margin:4px 0 2px}
+.per{font-size:11.5px;color:var(--ink-3);font-family:var(--font-mono)}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-of-type{border-bottom:0}
+.kv span{font-size:12.5px;color:var(--ink-2)}
+.kv b{font-family:var(--font-mono);font-size:13px;font-weight:600}
+.pay-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:9px 0 12px;background:var(--bg-3)}
+.pay-bar span{height:100%}
+.pay-bar .s1{background:var(--terra);opacity:.38}
+.pay-bar .s2{background:var(--terra);opacity:.58}
+.pay-bar .s3{background:var(--terra);opacity:.8}
+.pay-bar .s4{background:var(--terra);opacity:1}
+.pay-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.pay-row:last-child{border-bottom:0}
+.pay-dot{width:7px;height:7px;border-radius:2px;flex:none}
+.pay-nm{font-size:12.5px;color:var(--ink-2);flex:1}
+.pay-pc{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);width:32px;text-align:right}
+.pay-amt{font-family:var(--font-mono);font-size:12.5px;font-weight:600;text-align:right}
+.premium{margin-top:14px}
+
+/* lock */
+.lock-box{text-align:center;padding:6px 4px 2px}
+.lock-ico{width:38px;height:38px;margin:0 auto 8px;color:var(--terra);opacity:.9}
+.lock-box h3{margin-bottom:4px}
+.lock-box p{font-size:12.5px;color:var(--ink-2);max-width:38ch;margin:0 auto}
+.unlock-btns{display:grid;gap:8px;margin-top:14px}
+@media (min-width:520px){.unlock-btns{grid-template-columns:1fr 1fr}}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.14em;color:var(--ok);background:var(--ok-soft);border:1px solid var(--ok);
+  border-radius:100px;padding:3px 9px;
+}
+.prem-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qtable{width:100%;border-collapse:collapse;margin-top:10px}
+.qtable th,.qtable td{text-align:left;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.qtable th{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:500}
+.qtable td.amt{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.qtable tr:last-child td{border-bottom:0}
+.clause{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.clause:last-child{border-bottom:0}
+.clause .cn{font-family:var(--font-mono);font-size:10px;color:var(--terra);flex:none;width:18px;padding-top:2px}
+.clause b{font-size:12.5px;font-weight:600;display:block}
+.clause span{font-size:11.5px;color:var(--ink-2);line-height:1.5;display:block;margin-top:1px}
+
+/* ---------- expenses ---------- */
+.budget-top{display:flex;align-items:baseline;gap:8px}
+.budget-top span{font-size:12px;color:var(--ink-2)}
+.budget-top b{font-family:var(--font-mono);font-size:16px;margin-left:auto;letter-spacing:-.02em}
+.link{font-size:11.5px;color:var(--terra-deep);border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.spend-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:11.5px;color:var(--ink-2);font-family:var(--font-mono)}
+.spend-meta b{color:var(--ink)}
+.form{margin-top:14px}
+.form .frow + .frow{margin-top:10px}
+input[type=text],input[type=tel],input[type=number],select{
+  width:100%;border:1px solid var(--line-2);background:var(--bg);border-radius:11px;
+  padding:11px 12px;font-size:14px;outline:none;
+}
+input:focus,select:focus{border-color:var(--terra);box-shadow:0 0 0 3px var(--terra-soft)}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--terra-deep);font-size:11.5px;margin-top:8px;min-height:15px}
+.list{margin-top:14px;padding:0;overflow:hidden}
+.exp-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.exp-row:last-child{border-bottom:0}
+.exp-badge{
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;flex:none;
+  color:var(--blue);background:var(--blue-soft);border-radius:5px;padding:3px 6px;max-width:64px;
+  text-align:center;line-height:1.3;word-break:keep-all;
+}
+.exp-main{flex:1;min-width:0}
+.exp-main b{display:block;font-size:13px;font-weight:600;word-break:keep-all;overflow:hidden;text-overflow:ellipsis}
+.exp-main span{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3)}
+.exp-amt{font-family:var(--font-mono);font-size:12.5px;font-weight:600;white-space:nowrap}
+.del{font-size:10.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:7px;padding:5px 7px;flex:none}
+.del.armed{color:#fff;background:var(--terra);border-color:var(--terra)}
+.empty{padding:26px 16px;text-align:center;color:var(--ink-3);font-size:12.5px}
+
+/* ---------- partners ---------- */
+.stack{display:grid;gap:14px}
+.rev{width:100%;border-collapse:collapse;margin-top:10px}
+.rev th,.rev td{padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px;text-align:left;vertical-align:top}
+.rev th{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:500}
+.rev td:last-child{text-align:right;font-family:var(--font-mono);white-space:nowrap;color:var(--terra-deep)}
+.rev tr:last-child td{border-bottom:0}
+.lnk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.lnk:last-child{border-bottom:0}
+.lnk .ld{width:30px;height:30px;border-radius:8px;background:var(--bg-3);display:flex;align-items:center;justify-content:center;flex:none;color:var(--blue);font-family:var(--font-mono);font-size:10px}
+.lnk .lt{flex:1;min-width:0}
+.lnk .lt b{display:block;font-size:12.5px;font-weight:600}
+.lnk .lt span{display:block;font-size:11px;color:var(--ink-3);line-height:1.4}
+.lnk a{font-size:11px;flex:none;white-space:nowrap}
+.steps{display:grid;gap:8px;margin-top:12px}
+.step{display:flex;gap:9px;font-size:12.5px;color:var(--ink-2);align-items:flex-start}
+.step i{
+  font-style:normal;font-family:var(--font-mono);font-size:9.5px;width:19px;height:19px;flex:none;
+  border-radius:50%;background:var(--terra-soft);color:var(--terra-deep);
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+
+/* ---------- footer ---------- */
+.foot{margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11px;line-height:1.7}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--bg-blur);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;border-radius:11px;
+  color:var(--ink-3);font-size:10px;letter-spacing:-.01em;position:relative;
+}
+.nav-btn svg{width:20px;height:20px}
+.nav-btn[aria-selected="true"]{color:var(--terra)}
+.nav-btn[aria-selected="true"]::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:16px;height:2px;border-radius:2px;background:var(--terra);
+}
+@media (max-width:370px){
+  .big{font-size:26px}
+  .txt{font-size:13.5px}
+  .seg-btn{font-size:11px}
+  .exp-badge{max-width:52px}
+}
+@media (min-width:860px){
+  .nav{left:50%;right:auto;transform:translateX(-50%);bottom:16px;border:1px solid var(--line);border-radius:18px;width:460px;box-shadow:var(--shadow)}
+  .nav-in{max-width:none}
+  body{padding-bottom:120px}
+  .big{font-size:34px}
+}
+
+/* ---------- sheet ---------- */
+.scrim{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(14,19,24,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.scrim[hidden]{display:none}
+.sheet{
+  width:100%;max-width:520px;background:var(--bg-2);border-radius:20px 20px 0 0;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(0,0,0,.3);animation:up .24s ease;
+  max-height:88vh;overflow:auto;
+}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.grab{width:36px;height:4px;border-radius:3px;background:var(--line-2);margin:0 auto 10px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px}
+.sheet-h b{font-size:15px;letter-spacing:-.02em}
+.sheet-body{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.sheet-body h3{font-size:15px;color:var(--ink);margin-bottom:4px}
+.sheet-body p + p{margin-top:8px}
+.adframe{
+  border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:22px 16px;text-align:center;
+}
+.adspinner{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--terra);margin:0 auto 10px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ad-brand{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-3)}
+.ad-copy{margin-top:4px;font-size:13px}
+.ad-bar{height:5px;border-radius:3px;background:var(--bg-3);margin-top:14px;overflow:hidden}
+.ad-bar span{display:block;height:100%;width:0;background:var(--terra);transition:width .9s linear}
+.done-wrap{text-align:center;padding:6px 0 2px}
+.done-mark{
+  width:44px;height:44px;border-radius:50%;background:var(--ok-soft);color:var(--ok);
+  display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 10px;
+}
+.done-wrap p{margin-bottom:14px}
+.pi{
+  font-family:var(--font-mono);font-size:36px;letter-spacing:-.03em;text-align:center;
+  color:var(--terra);font-weight:600;margin:6px 0 8px;
+}
+.pay-card{border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin:10px 0 4px;background:var(--bg);font-size:12px}
+.pay-card div{display:flex;justify-content:space-between;padding:4px 0}
+.pay-card b{font-family:var(--font-mono)}
+.summary{border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:12px;margin:12px 0}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:12.5px;border-bottom:1px dashed var(--line)}
+.summary div:last-child{border-bottom:0}
+.summary b{font-family:var(--font-mono);color:var(--ink);text-align:right}
+.toast{
+  position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:var(--ink);color:var(--bg);font-size:12.5px;padding:9px 14px;border-radius:100px;
+  z-index:70;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.locked{overflow:hidden}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell top-in">
+    <div class="brand">
+      <img class="mark" src="logo-shield.png" alt="탄탄 주택 체크리스트 로고" width="34" height="34" decoding="async">
+      <div class="brand-txt">
+        <b>탄탄 주택 체크리스트</b>
+        <span>v2 prototype</span>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트·다크 전환">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="shell hp">
+    <span class="hp-lbl">공정률</span>
+    <div class="hbar"><span id="hFill"></span></div>
+    <b id="hText">주요 0/41 · 세부 0/233</b>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ============ TAB 1 ============ -->
+  <section class="panel active" id="panel-check" role="tabpanel" aria-label="체크리스트">
+    <figure class="hero">
+      <img src="cover.png" alt="탄탄 주택 체크리스트 대표 이미지" width="1240" height="698" decoding="async">
+      <figcaption class="hero-cap">
+        <span class="hero-kicker">Tantan · House Quality Guide</span>
+        <b>내 집 짓기 전 공정 품질 점검</b>
+        <span class="hero-spec"><em>41</em>개 공정<span class="d">·</span><em>233</em>개 세부 기준</span>
+      </figcaption>
+    </figure>
+    <div class="sec-head">
+      <div class="eyebrow">01 / Checklist</div>
+      <h1>공정 체크리스트</h1>
+      <p class="lead">설계부터 준공까지 <b>4단계 <span id="leadItems">41</span>개 주요 항목</b>과 <b>현장 세부 점검 <span id="leadSubs">233</span>개</b>. 항목을 누르면 <b>집짓고 시공 매뉴얼</b>의 팁·주의사항과 항목마다 <b>세부 체크리스트</b>가 열립니다. 팁·주의에는 <b>[국토부 하자기준]·[KCS 표준시방]·[LH 품질점검]</b>처럼 근거를 표시했습니다.</p>
+      <div class="prog-wrap">
+        <div class="prog"><span id="progFill"></span></div>
+        <div class="prog-meta"><span id="progText">주요 0 / 41 완료</span><span id="progPct">0%</span></div>
+        <div class="prog sub"><span id="subFill"></span></div>
+        <div class="prog-meta sub"><span id="subText">세부 점검 0 / 233</span><span id="subPct">0%</span></div>
+      </div>
+      <button class="pill" id="filterBtn" type="button" aria-pressed="false"><span class="dot"></span>미완료만 보기</button>
+      <details class="src">
+        <summary><b>적용 기준 및 근거</b><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul>
+          <li><b>국토교통부 고시 「공동주택 하자의 조사, 보수비용 산정 및 하자판정기준」</b> — 콘크리트 균열 0.3mm, 마감부위 하자 판정</li>
+          <li><b>국가건설기준 표준시방서 KCS</b> — 방수(41 40), 지붕(41 56), 타일(41 48), 창호(41 52), 배관(31 20·31 30), 콘크리트 양생(14 20)</li>
+          <li><b>KDS 14 20 50</b> — 철근 최소 피복두께와 시공 허용오차</li>
+          <li><b>LH 전문시방서(LHCS)·건축공사일반 품질점검 항목</b> — 공정별 검사 시점과 확인 항목</li>
+          <li><b>「건축물의 에너지절약설계기준」·「공동주택 결로 방지를 위한 설계기준」</b> — 열관류율·기밀·방습층</li>
+          <li><b>「건축법」·「주택건설기준 등에 관한 규정」</b> — 도로 접면, 계단·난간 치수</li>
+          <li><b>「건축공사 감리세부기준」</b> — 감리 체크리스트, 중간·완료보고 제출서류</li>
+          <li><b>「건설산업기본법 시행령」 별표 4</b> — 공종별 하자담보책임기간</li>
+          <li><b>한국전기설비규정(KEC)</b> — 누전차단기 정격감도전류, 접지</li>
+          <li><b>현장 실무 체크리스트</b> — 시공사·건축주 검수 자료의 공정별 확인 항목</li>
+        </ul>
+        <p class="note">수치는 각 기준의 대표값입니다. 설계도서·특기시방서·지자체 조례가 우선하며, 제품·공법에 따라 달라질 수 있습니다.</p>
+      </details>
+    </div>
+    <div id="clWrap"></div>
+  </section>
+
+  <!-- ============ TAB 2 ============ -->
+  <section class="panel" id="panel-cost" role="tabpanel" aria-label="건축비 계산기">
+    <div class="sec-head">
+      <div class="eyebrow">02 / Estimate</div>
+      <h1>건축비 계산기</h1>
+      <p class="lead">평수·구조·마감 등급을 움직이면 예상 건축비와 <b>기성금 4단계 지급표</b>가 바로 바뀝니다. (2026년 시중 단가 기준 추정치)</p>
+    </div>
+
+    <div class="calc">
+      <div class="card">
+        <div class="field">
+          <div class="field-h">
+            <label for="area">건축 면적</label>
+            <output id="areaOut" for="area">35평</output>
+          </div>
+          <input id="area" type="range" min="20" max="60" step="1" value="35">
+          <div class="range-ticks"><span>20평</span><span>40평</span><span>60평</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-h"><span class="lbl">구조</span></div>
+          <div class="seg" id="structSeg" role="group" aria-label="구조 선택">
+            <button class="seg-btn" type="button" data-key="wood" aria-pressed="true">경량목구조</button>
+            <button class="seg-btn" type="button" data-key="rc" aria-pressed="false">철근콘크리트</button>
+            <button class="seg-btn" type="button" data-key="steel" aria-pressed="false">스틸하우스</button>
+          </div>
+          <p class="hint" id="structNote"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-h"><span class="lbl">마감 등급</span></div>
+          <div class="seg" id="gradeSeg" role="group" aria-label="마감 등급 선택">
+            <button class="seg-btn" type="button" data-key="basic" aria-pressed="false">실속형</button>
+            <button class="seg-btn" type="button" data-key="std" aria-pressed="true">표준형</button>
+            <button class="seg-btn" type="button" data-key="high" aria-pressed="false">고급형</button>
+          </div>
+          <p class="hint" id="gradeNote"></p>
+        </div>
+      </div>
+
+      <div class="card result">
+        <div class="eyebrow">예상 건축공사비</div>
+        <div class="big" id="buildOut">—</div>
+        <div class="per" id="perOut"></div>
+
+        <div style="margin-top:12px">
+          <div class="kv"><span>설계·감리·인허가</span><b id="designOut">—</b></div>
+          <div class="kv"><span>총 예상 사업비</span><b id="totalOut">—</b></div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="eyebrow">기성금 4단계</div>
+        <div class="pay-bar" id="payBar"></div>
+        <div id="payList"></div>
+
+        <button class="btn ghost small" id="toBudget" type="button" style="margin-top:12px">이 견적으로 지출 예산 설정</button>
+      </div>
+    </div>
+
+    <div class="card premium" id="premium"></div>
+  </section>
+
+  <!-- ============ TAB 3 ============ -->
+  <section class="panel" id="panel-exp" role="tabpanel" aria-label="현장 지출">
+    <div class="sec-head">
+      <div class="eyebrow">03 / Spend</div>
+      <h1>현장 지출</h1>
+      <p class="lead">공정별로 나간 돈을 기록하고 <b>예산 대비 지출</b>을 확인합니다. 항목마다 따로 저장되어 지워지지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="budget-top">
+        <span>예산</span>
+        <b id="budgetOut">미설정</b>
+        <button class="link" id="budgetEdit" type="button">변경</button>
+      </div>
+      <div id="budgetEditBox" hidden style="margin-top:10px">
+        <div class="f2">
+          <input id="budgetInput" inputmode="numeric" placeholder="예: 350,000,000" aria-label="예산 금액">
+          <button class="btn primary" id="budgetSave" type="button">저장</button>
+        </div>
+      </div>
+      <div class="prog" style="margin-top:12px"><span id="spendFill"></span></div>
+      <div class="spend-meta">
+        <span>지출 <b id="spentOut">0원</b></span>
+        <span id="remainOut">—</span>
+      </div>
+    </div>
+
+    <form class="card form" id="expForm" autocomplete="off">
+      <div class="frow">
+        <select id="expStage" aria-label="공정 선택">
+          <option value="1">1. 건축 준비 및 계획</option>
+          <option value="2">2. 기초 공사 및 골조</option>
+          <option value="3">3. 외벽·지붕·내부</option>
+          <option value="4">4. 마감 및 준공</option>
+          <option value="0">기타·부대비용</option>
+        </select>
+      </div>
+      <div class="frow"><input id="expDesc" type="text" placeholder="내용 (예: 골조 철근 추가분)" maxlength="60" aria-label="지출 내용"></div>
+      <div class="frow"><input id="expAmt" type="text" inputmode="numeric" placeholder="금액 (원)" aria-label="지출 금액"></div>
+      <div class="frow"><button class="btn primary" type="submit">지출 추가</button></div>
+      <p class="err" id="expErr"></p>
+    </form>
+
+    <div class="card list" id="expList"></div>
+  </section>
+
+  <!-- ============ TAB 4 ============ -->
+  <section class="panel" id="panel-biz" role="tabpanel" aria-label="견적·제휴">
+    <div class="sec-head">
+      <div class="eyebrow">04 / Partners</div>
+      <h1>견적·제휴</h1>
+      <p class="lead">앱 밖에서 수익이 나는 지점입니다. <b>무료 비교 견적</b>로 상담을 연결하고, 자재·검사 제휴로 수수료를 받는 구조입니다.</p>
+    </div>
+
+    <div class="biz-hero">
+      <img class="mascot" src="mascot-beaver.png" alt="탄탄 비버 마스코트" width="56" height="56" decoding="async">
+      <div class="biz-hero-txt">
+        <span class="kicker">Tantan Partners</span>
+        <b>현장 전문가가 설계한 탄탄 체크리스트 · 무료 비교 견적</b>
+        <span class="sub">41개 공정·233개 세부 기준을 그대로 들고, 같은 도면으로 3곳 이상 견적을 받아 비교하세요.</span>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="prem-head">
+          <h3>검증된 건축사·시공사 무료 비교 견적</h3>
+          <span class="badge">데모</span>
+        </div>
+        <p class="body">같은 도면으로 3곳 이상 견적을 받아야 비교가 됩니다. 아래 내용을 남기면 제휴 건축사·시공사 3곳에 전달되는 흐름입니다.</p>
+        <div class="steps">
+          <div class="step"><i>1</i><span>지역·평수·구조만 입력 (1분)</span></div>
+          <div class="step"><i>2</i><span>제휴사 3곳에서 항목별 단가서 도착</span></div>
+          <div class="step"><i>3</i><span>이 앱의 계산기로 총액·기성금 비교</span></div>
+        </div>
+
+        <form id="inqForm" style="margin-top:14px" autocomplete="off">
+          <div class="f2">
+            <input id="inqRegion" type="text" placeholder="지역 (예: 경기 양평)" maxlength="30" aria-label="지역">
+            <input id="inqArea" type="text" inputmode="numeric" placeholder="평수 (예: 35)" maxlength="4" aria-label="평수">
+          </div>
+          <div class="f2" style="margin-top:8px">
+            <select id="inqStruct" aria-label="구조">
+              <option value="경량목구조">경량목구조</option>
+              <option value="철근콘크리트">철근콘크리트</option>
+              <option value="스틸하우스">스틸하우스</option>
+              <option value="미정">아직 미정</option>
+            </select>
+            <select id="inqWhen" aria-label="착공 시기">
+              <option value="3개월 이내">3개월 이내</option>
+              <option value="6개월 이내">6개월 이내</option>
+              <option value="1년 이내">1년 이내</option>
+              <option value="미정">미정</option>
+            </select>
+          </div>
+          <div style="margin-top:8px"><input id="inqPhone" type="tel" inputmode="tel" placeholder="연락처 (선택)" maxlength="20" aria-label="연락처"></div>
+          <p class="err" id="inqErr"></p>
+          <button class="btn primary" type="submit">무료 비교 견적 신청 (데모)</button>
+          <p class="tiny" style="margin-top:8px">데모 모드입니다. 실제로 어디에도 전송되지 않고, 이 기기에만 남습니다.</p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>이 앱이 버는 구조 (예시)</h3>
+        <table class="rev">
+          <thead><tr><th>수익원</th><th>단가</th><th>예시 월</th></tr></thead>
+          <tbody>
+            <tr><td>견적 문의 리드 수수료</td><td>건당 5~15만원</td><td>30건 → 300만원</td></tr>
+            <tr><td>자재·검사 제휴</td><td>구매액 3~8%</td><td>200만원</td></tr>
+            <tr><td>광고·프리미엄</td><td>10 π / 보상형 광고</td><td>120만원</td></tr>
+          </tbody>
+        </table>
+        <p class="tiny" style="margin-top:8px">방문 1,000명·견적 전환 3%를 가정한 시나리오입니다. 실제 수익은 협의 조건에 따라 달라집니다.</p>
+      </div>
+
+      <div class="card">
+        <h3>추천 자료·검사</h3>
+        <div class="lnk">
+          <div class="ld">01</div>
+          <div class="lt"><b>세움터 건축행정시스템</b><span>건축허가·착공신고·사용승인 진행 상황 조회</span></div>
+          <a href="https://www.eum.go.kr" target="_blank" rel="noopener">열기</a>
+        </div>
+        <div class="lnk">
+          <div class="ld">02</div>
+          <div class="lt"><b>정부24</b><span>건축물대장·토지이용계획확인서 발급</span></div>
+          <a href="https://www.gov.kr" target="_blank" rel="noopener">열기</a>
+        </div>
+        <div class="lnk">
+          <div class="ld">03</div>
+          <div class="lt"><b>한국에너지공단</b><span>건축물 에너지효율등급·제로에너지 인증 안내</span></div>
+          <a href="https://www.energy.or.kr" target="_blank" rel="noopener">열기</a>
+        </div>
+        <div class="lnk">
+          <div class="ld">04</div>
+          <div class="lt"><b>국토교통부</b><span>주택건설 기준·하자보수 관련 고시 확인</span></div>
+          <a href="https://www.molit.go.kr" target="_blank" rel="noopener">열기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    탄탄 주택 체크리스트 v2 · 프로토타입<br>
+    체크·지출·견적 설정은 이 기기의 저장소에 남습니다. 금액은 2026년 시중 단가 기준 추정치이며 실제 계약 금액과 다를 수 있습니다.
+  </div>
+</main>
+
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="nav-in">
+    <button class="nav-btn" type="button" data-tab="check" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.2 2.6 2.6L16 9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>체크리스트</span>
+    </button>
+    <button class="nav-btn" type="button" data-tab="cost" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.8" width="16" height="18.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="7.4" y="6" width="9.2" height="3.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8.6" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="13" r="1" fill="currentColor"/><circle cx="15.4" cy="13" r="1" fill="currentColor"/><circle cx="8.6" cy="16.6" r="1" fill="currentColor"/><circle cx="12" cy="16.6" r="1" fill="currentColor"/><circle cx="15.4" cy="16.6" r="1" fill="currentColor"/></svg>
+      <span>건축비</span>
+    </button>
+    <button class="nav-btn" type="button" data-tab="exp" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v12.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 7.5V5.3A1.3 1.3 0 0 1 7.3 4h7.2l3 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="13.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>현장지출</span>
+    </button>
+    <button class="nav-btn" type="button" data-tab="biz" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 12 3.8l8.5 5.7v9.7a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 20.2v-6h6.8v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>견적·제휴</span>
+    </button>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div class="sheet-h">
+      <b id="sheetTitle"></b>
+      <button class="icon-btn" type="button" id="sheetClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= storage ================= */
+  var mem = {};
+  var store = {
+    get: function(k){
+      try{
+        var v = localStorage.getItem(k);
+        if(v !== null) return v;
+      }catch(e){}
+      return Object.prototype.hasOwnProperty.call(mem,k) ? mem[k] : null;
+    },
+    set: function(k,v){
+      mem[k] = String(v);
+      try{ localStorage.setItem(k,String(v)); }catch(e){}
+    },
+    remove: function(k){
+      delete mem[k];
+      try{ localStorage.removeItem(k); }catch(e){}
+    },
+    keys: function(){
+      var out = [];
+      try{
+        for(var i=0;i<localStorage.length;i++){
+          var k = localStorage.key(i);
+          if(k) out.push(k);
+        }
+      }catch(e){}
+      for(var j=0;j<Object.keys(mem).length;j++){
+        var m = Object.keys(mem)[j];
+        if(out.indexOf(m) < 0) out.push(m);
+      }
+      return out;
+    }
+  };
+
+  /* ================= helpers ================= */
+  function fmt(n){
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function won(n){
+    n = Math.round(n);
+    if(n === 0) return '0원';
+    var uk = Math.floor(n / 100000000);
+    var man = Math.round((n % 100000000) / 10000);
+    if(uk > 0 && man > 0) return uk + '억 ' + fmt(man) + '만원';
+    if(uk > 0) return uk + '억원';
+    if(n > 0 && n < 10000) return fmt(n) + '원';
+    return fmt(man) + '만원';
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function r10k(n){ return Math.round(n / 10000) * 10000; }
+  function digits(s){ return String(s).replace(/[^0-9]/g, ''); }
+  function todayStr(){
+    var d = new Date();
+    var p = function(x){ return (x < 10 ? '0' : '') + x; };
+    return d.getFullYear() + '.' + p(d.getMonth()+1) + '.' + p(d.getDate());
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ================= theme ================= */
+  (function initTheme(){
+    var saved = store.get('tantan_theme');
+    if(saved === 'dark' || saved === 'light'){
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+    document.getElementById('themeBtn').addEventListener('click', function(){
+      var cur = document.documentElement.getAttribute('data-theme');
+      if(!cur){
+        cur = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      store.set('tantan_theme', next);
+    });
+  })();
+
+  /* ================= tabs ================= */
+  var tabBtns = document.querySelectorAll('.nav-btn');
+  function setTab(name){
+    for(var i=0;i<tabBtns.length;i++){
+      var b = tabBtns[i];
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.panel');
+    for(var j=0;j<panels.length;j++){
+      panels[j].classList.toggle('active', panels[j].id === 'panel-' + name);
+    }
+    try{ sessionStorage.setItem('tantan_tab', name); }catch(e){}
+    window.scrollTo(0,0);
+  }
+  for(var tb=0; tb<tabBtns.length; tb++){
+    (function(btn){
+      btn.addEventListener('click', function(){ setTab(btn.getAttribute('data-tab')); });
+    })(tabBtns[tb]);
+  }
+
+  /* ================= checklist data ================= */
+  var STAGES = [
+    {
+      id: 1, name: '건축 준비 및 계획', sub: '토지 · 설계 · 인허가 · 자금',
+      items: [
+        { t:'토지 등기부등본·토지이용계획 확인',
+          tip:'[국토부·현장] 토지이음(eum.go.kr)에서 용도지역·건폐율·용적률·지구단위계획을 먼저 확인하고, 등기부등본은 열람일 기준 3일 이내 것을 갑구·을구까지 떼어 보관하세요.',
+          warn:'[주의] 농지·임야·개발제한구역은 전용허가와 매수 자격이 따로 필요하고, 근저당·가압류가 남아 있으면 착공 단계에서 공사가 멈춥니다.' },
+        { t:'도로 접면·맹지 여부 확인',
+          tip:'[건축법 제44조] 대지는 폭 4m 이상 도로에 2m 이상 접해야 하고, 연면적 2,000㎡ 이상이면 4m 도로에 4m 이상 접해야 합니다.',
+          warn:'[주의] 지적도상 도로가 실제 통행로가 아니면 맹지가 되고, 건축허가 전에 도로 지분 매입이나 통행지역권 설정이 필요합니다.' },
+        { t:'총 예산과 예비비 10% 확보',
+          tip:'[현장 실무] 공사비 외 취득세·등기·전기·상수 인입·가설 비용을 공사비의 8~12%로 따로 잡고, 예비비 10%는 공사비 계좌와 분리해 두세요.',
+          warn:'[주의] 예비비가 없으면 설계변경 한 번에 공사가 멈춥니다. 지반·설비·조경 추가는 계약 단가가 없어 가장 비싸게 청구됩니다.' },
+        { t:'평형·구조·공법 결정',
+          tip:'[설계] ㎡를 3.3으로 나눠 평으로 환산하고, 건폐율·용적률 한도에서 최대 연면적을 먼저 계산한 뒤 가족 수와 생활 동선으로 실 구성을 검증하세요.',
+          warn:'[주의] 발코니 확장·다락·지하는 면적과 비용이 모두 별도이고, 다락은 높이 1.5m 이하 부분만 건축면적에서 빠지는 등 기준이 따로입니다.' },
+        { t:'건축사 선정과 설계 계약',
+          tip:'[실무] 설계비는 통상 공사비의 4~6%이고, 실시설계 도면·구조계산서·에너지절약계획서·감리자 지정 협조까지 계약서에 적어야 합니다.',
+          warn:'[주의] 인테리어 도면 포함 같은 구두 약속은 효력이 약합니다. 설계 변경 횟수와 추가 비용을 숫자로 정하세요.' },
+        { t:'시공사 3곳 이상 비교 견적',
+          tip:'[실무] 같은 도면으로 3곳 이상 견적을 받고 항목별 단가서와 물량산출서를 요구하세요. 총액 차이의 10~20%는 누락 항목에서 나옵니다.',
+          warn:'[주의] 최저가 견적은 전기·설비·폐기물·조경·가설이 빠져 있는 경우가 많고, 나중에 추가 공사로 청구됩니다.' },
+        { t:'건축허가·신고 서류 준비',
+          tip:'[건축법·감리기준] 규모와 용도에 따라 허가와 신고가 갈리므로 세움터나 구청 건축과에 먼저 상담하세요. 지자체 협의까지 보통 1~2개월이 걸립니다.',
+          warn:'[주의] 대지 경계·건폐율 위반은 준공(사용승인) 단계에서 가장 크게 걸리고, 위반 사항은 이행강제금으로 반복 부과됩니다.' },
+        { t:'인허가·착공신고 일정표 작성',
+          tip:'[건축법] 허가 후 착공신고를 해야 공사를 시작할 수 있고, 정해진 기간(통상 2년) 안에 착공신고를 하지 않으면 허가가 취소될 수 있습니다.',
+          warn:'[주의] 착공신고 때 감리자를 지정하고 감리계약서를 제출해야 하며, 감리비 지급 증빙은 사용승인 단계에서 확인됩니다.' },
+        { t:'자금 조달·기성금 계획',
+          tip:'[실무] 계약 10~15%·기초 20~25%·골조 30~35%·준공 20~30%로 나누고, 감리 확인서와 공정 사진을 받은 뒤 지급하세요.',
+          warn:'[주의] 기성고 확인 없이 다음 공정비를 먼저 주면 공사가 밀려도 통제가 어렵고, 잔금을 다 주면 하자 보수 요청이 어려워집니다.' },
+        { t:'현장 지반·진입로 조사',
+          tip:'[실무] 지반조사(보링)는 100~200만원 수준이고, 암반·성토·지하수위가 기초 형식과 기초비를 크게 바꿉니다.',
+          warn:'[주의] 진입로 폭(3m 이상)·회전 반경·전선 높이를 확인하지 않으면 크레인과 믹서트럭이 들어오지 못합니다.' }
+      ]
+    },
+    {
+      id: 2, name: '기초 공사 및 골조', sub: '터파기 · 기초 · 골조 · 기성고',
+      items: [
+        { t:'가설공사(울타리·전력·용수)',
+          tip:'[LH 품질점검] 가설전력·상수 인입은 별도 공사로 300~800만원이 들고, 인입 위치와 계량기 자리는 준공까지 유지됩니다.',
+          warn:'[주의] 이웃 대지 침범과 소음·분진 민원은 착공 첫 주에 정리해야 공사 내내 문제가 없습니다.' },
+        { t:'터파기와 지반 확인',
+          tip:'[LH 품질점검] 터파기 바닥의 지층이 설계 지내력과 같은지 감리 입회로 확인하고, 깊이·폭을 ±50mm 이내로 실측해 사진으로 남기세요.',
+          warn:'[주의] 잔토 반출비를 계약에 넣지 않으면 수백만원이 추가 청구되고, 지하수 출현 시 양수·배수 비용도 별도입니다.' },
+        { t:'잡석 다짐·버림콘크리트',
+          tip:'[KCS 표준시방] 잡석 150~200mm를 깔고 다짐 3회 이상, 버림콘크리트는 도면 두께(보통 50~100mm)를 확인하고 레벨을 측정하세요.',
+          warn:'[주의] 다짐과 배수 구배가 부족하면 기초 슬라브에 균열·침하가 생기고, 우수관 위치가 어긋나면 되메운 뒤 다시 파야 합니다.' },
+        { t:'기초 배근과 검사',
+          tip:'[KDS 14 20 50] 흙에 접해 영구히 묻히는 기초 철근 피복은 75mm 이상(실무 80mm), 옥외 노출 벽체는 D19 이상 50mm·D16 이하 40mm입니다.',
+          warn:'[주의] 배근 사진과 감리 확인서가 없으면 하자 분쟁에서 건축주가 불리하고, 피복 부족은 5~10년 뒤 철근 부식으로 드러납니다.' },
+        { t:'기초 콘크리트 타설·양생',
+          tip:'[KCS 14 20 10] 타설 일시·레미콘 규격·슬럼프·공시체 성적서를 보관하세요. 습윤양생은 15℃ 이상 보통시멘트 5일, 10℃ 이상 7일입니다.',
+          warn:'[주의] 한여름·한겨울 타설은 보온·습윤 양생이 없으면 강도가 떨어지고, 일평균 4℃ 이하나 최저 0℃ 이하면 한중콘크리트 기준을 적용해야 합니다.' },
+        { t:'지하 배관·방수',
+          tip:'[KCS 31 30 25] 오수·배수 횡관 구배는 관경 65mm 이하 1/50, 80~150mm 1/100 이상이고, 되메우기 전에 배관 경로를 촬영하고 통수시험을 하세요.',
+          warn:'[주의] 배관 검사 없이 되메우면 누수 시 바닥을 다시 뜯어야 하고, 지하 방수는 물이 고이는 배면 압력으로 뚫립니다.' },
+        { t:'1층 바닥·슬라브',
+          tip:'[에너지절약설계기준] 최하층 바닥난방이 외기에 직접 면하면 열관류율 중부1 0.15·중부2 0.17 W/㎡K 이하로, 압출법 단열재 100mm 이상이 필요한 경우가 많습니다.',
+          warn:'[주의] 바닥 레벨 오차는 문턱·계단·마감재로 그대로 이어지고, 단열재 이음부가 벌어지면 겨울철 바닥이 차갑습니다.' },
+        { t:'골조 시공(목·RC·스틸)',
+          tip:'[LH 품질점검] 접합부 앵커·볼트 조임, 층별 수직도(±10mm), 개구부 위치를 공정마다 실측하고, 철근 갈고리는 135도로 시공하세요.',
+          warn:'[주의] 구조 변경은 반드시 구조기술사 검토를 거쳐야 하고, 무단 변경은 사용승인과 하자보증에서 문제가 됩니다.' },
+        { t:'골조 검사와 기성고 확인',
+          tip:'[국토부 하자기준] 콘크리트 균열은 폭 0.3mm 이상이면 시공하자이고, 0.3mm 미만이라도 누수·관통·철근 길이방향 균열은 하자입니다.',
+          warn:'[주의] 골조 단계 하자를 덮고 마감하면 보수비가 몇 배로 늘고, 기성금을 먼저 주면 보수 요구가 어려워집니다.' }
+      ]
+    },
+    {
+      id: 3, name: '외벽·지붕·내부', sub: '단열 · 방수 · 창호 · 설비',
+      items: [
+        { t:'외벽 단열재 시공',
+          tip:'[에너지절약설계기준] 중부2지역 단독주택 외벽 열관류율 0.24 W/㎡K 이하(중부1 0.17)이고, 방습층 이음은 100mm 이상, 모서리는 150mm 이상 겹쳐 테이프로 기밀 마감합니다.',
+          warn:'[주의] 단열 이음부가 벌어지거나 열교가 남으면 결로·곰팡이가 1~2년 안에 나타나고, 보온 성능은 30% 이상 떨어집니다.' },
+        { t:'방수(지붕·욕실·발코니)',
+          tip:'[KCS 41 40 01·06] 도막방수는 평탄부 평균 3mm·치켜올림 2mm, 겹침 100mm 내외이고, 담수시험은 배수구를 막고 48시간(치켜올림까지 하면 48시간 추가)입니다.',
+          warn:'[주의] 물매는 보호층이 있으면 1/100~1/50, 노출이면 1/50~1/20이 필요하고, 물매가 없으면 방수를 잘해도 물이 고입니다.' },
+        { t:'지붕 마감',
+          tip:'[KCS 41 56 01] 아스팔트 싱글·기와는 물매 1/3 이상, 금속기와·금속판은 1/4 이상이 최소 기준입니다.',
+          warn:'[주의] 지붕 아래 환기·통기층을 빼면 여름 복사열로 2층이 견디기 힘들고, 결로가 단열재에 고입니다.' },
+        { t:'창호 설치·기밀',
+          tip:'[KS F 2292·에너지절약설계기준] 창호는 기밀성 1~5등급(통기량 5㎥/h·㎡ 미만), 중부2 단독주택 창 열관류율 1.5 W/㎡K 이하이고, 설치 수직·수평 오차는 ±3mm 이내입니다.',
+          warn:'[주의] 창호 주변 사춤(1:2~1:3 몰탈)과 코킹(폭 12~15mm)이 비면 결로·누수가 생기고, 앵커 간격이 벌어지면 창틀이 휩니다.' },
+        { t:'외장재 마감',
+          tip:'[실무] 사이딩·스타코·석재는 통기층 20mm 이상과 투습방수지, 하지 처리가 수명을 좌우하고, 창호 주변은 상하 좌우 순서로 마감해야 물이 들어오지 않습니다.',
+          warn:'[주의] 시공 순서를 어기면 창호 주변 마감이 뜨고, 코킹이 끊긴 곳으로 빗물이 들어와 외벽 단열재가 젖습니다.' },
+        { t:'전기·통신 배선',
+          tip:'[KEC·전기설비기준] 주택 인입구에는 주택용 누전차단기, 욕실 콘센트는 정격감도전류 15mA·0.03초 이하, 일반 콘센트 회로는 30mA 이하 누전차단기를 설치합니다.',
+          warn:'[주의] 배선 후 사진이 없으면 벽을 뜯기 전까지 배관 위치를 알 수 없고, 콘센트 추가는 마감 후 거의 불가능합니다.' },
+        { t:'급수·급탕·난방 배관',
+          tip:'[KCS 31 20 15] 급수관 수압시험은 최소 1.0MPa(약 10kg/㎠)로 60분 유지하고 은폐 전에 실시하며, 급탕관은 1/100 이상 상향 구배로 배관합니다.',
+          warn:'[주의] 바닥 난방 배관 피치(보통 200~300mm)와 분배기 위치는 마감 후 변경이 거의 불가능하고, 보온재 이음이 벌어지면 난방비가 오릅니다.' },
+        { t:'설비 검사(수압·배수)',
+          tip:'[KCS 31 30 25] 배수관은 만수·기압시험(30kPa)으로 누수 확인, 통기관은 지붕 위 150mm 이상 인출, 트랩 봉수 유지 여부를 확인하세요.',
+          warn:'[주의] 검사 없이 마감하면 누수 책임이 건축주에게 돌아오기 쉽고, 트랩 봉수가 깨지면 하수 냄새가 계속 올라옵니다.' },
+        { t:'내부 벽체·차음',
+          tip:'[실무] 경량벽체는 흡음재(50mm 이상)와 석고보드 2겹으로 실간 소음을 10dB 이상 줄일 수 있고, 배관이 지나는 벽은 차음 보강이 필수입니다.',
+          warn:'[주의] 벽체 수직·평활도가 어긋나면 몰딩·도배 이음이 벌어지고, 배관 소리가 그대로 전달됩니다.' },
+        { t:'내부 석고·미장',
+          tip:'[국토부 하자기준] 미장·도장의 균열·들뜸·박리·변색이 기능이나 미관에 지장을 주면 하자이고, 석고 이음은 테이핑 후 퍼티로 평탄하게 마감합니다.',
+          warn:'[주의] 건조가 덜 된 상태(함수율 10% 이상)에서 도장·도배하면 얼룩·곰팡이·들뜸이 생깁니다.' }
+      ]
+    },
+    {
+      id: 4, name: '마감 및 준공', sub: '마감 · 하자 점검 · 사용승인',
+      items: [
+        { t:'내부 도장·벽지',
+          tip:'[실무] 도장은 퍼티 2~3회와 샌딩 후 도료 2회 이상, 벽지는 이음·몰딩·콘센트 주변을 확인하고, 실내 온도 10℃ 이상·습도 60% 이하에서 시공하세요.',
+          warn:'[주의] 습도가 높거나 건조가 덜 된 상태의 도장은 1년 안에 벗겨지고, 벽지 이음이 벌어집니다.' },
+        { t:'바닥재(강마루·타일)',
+          tip:'[실무] 강마루는 바닥 함수율 10% 이하·평탄도 2m당 3mm 이내에서 시공하고, 타일은 두들김 검사로 들뜸을 확인하세요.',
+          warn:'[주의] 난방 바닥은 온도 변화에 강한 자재를 골라야 들뜸이 없고, 문 하부 틈과 마감 두께가 맞지 않으면 긁힘이 생깁니다.' },
+        { t:'주방 가구·싱크대',
+          tip:'[실무] 상판 높이는 85cm 안팎, 후드 배기는 외부로 직접 배출, 콘센트는 가전 대수보다 2개 이상 여유 있게 잡으세요.',
+          warn:'[주의] 가구 제작 후 배관·전기 위치를 바꾸면 뜯어내야 하고, 후드 배기관이 길거나 구부러지면 냄새가 역류합니다.' },
+        { t:'욕실 위생기구',
+          tip:'[실무] 바닥 물매는 배수구 쪽 1/100 이상, 방수 턱은 20~30mm, 환기팬은 24시간 환기나 습도 연동으로 설치하세요.',
+          warn:'[주의] 샤워 부스 물튀김은 바닥 물매와 문턱이 결정하고, 트랩 봉수가 없으면 냄새가 역류합니다.' },
+        { t:'조명·스위치·콘센트 점검',
+          tip:'[실무] 모든 스위치를 하나씩 눌러 등기구·팬·환기와 연결을 확인하고, 콘센트는 테스터기로 극성과 접지까지 전수 점검하세요.',
+          warn:'[주의] 3로 스위치와 대기전력 차단 위치는 생활 동선으로 다시 확인하고, 콘센트가 가구에 가리면 쓸 수 없습니다.' },
+        { t:'계단·난간·문',
+          tip:'[건축법·주택건설기준] 계단 단높이 18cm 이하·단너비 26cm 이상(옥외 20/24cm), 난간 높이 90cm(내부계단)~120cm, 난간 간살 10cm 이하입니다.',
+          warn:'[주의] 문 하부 틈과 바닥 마감 두께가 맞지 않으면 긁힘이 생기고, 난간이 흔들리면 안전사고로 이어집니다.' },
+        { t:'실내 공기질·환기',
+          tip:'[건축물설비기준규칙] 단독주택도 시간당 0.5회 환기가 권장되고, 베이크아웃은 2~3주 고온 환기 후 폼알데하이드·TVOC를 측정하세요.',
+          warn:'[주의] 새집증후군은 마감재 접착제·퍼티에서 주로 나오므로 저VOC 자재와 시험성적서를 계약에 넣으세요.' },
+        { t:'조경·외부 부대공사',
+          tip:'[실무] 대지 경계로 물이 들어오지 않도록 배수로·경계석·우수 유입 방향을 먼저 잡고, 외부 콘센트·조명은 방수형(IP65 이상)으로 시공하세요.',
+          warn:'[주의] 외부 마감을 준공검사 뒤에 하면 재시공 비용이 커지고, 배수로가 없으면 비 온 뒤 마당이 물에 잠깁니다.' },
+        { t:'하자 자체 점검(1차)',
+          tip:'[국토부 하자기준] 하자 목록은 위치·사진·발생일을 붙여 문자나 메일로 접수해야 보수 책임을 물을 수 있고, 최소 4개 공종(창호·타일·수전·도배)을 항목별로 시험해 잔금 전에 마쳐야 합니다.',
+          warn:'[주의] 말로만 요청한 하자는 누락되고, 입주 후 발견한 하자는 생활하자로 처리되기 쉽습니다.' },
+        { t:'사용승인(준공검사) 신청',
+          tip:'[건축법·감리기준] 사용승인은 세움터로 신청하고, 감리완료보고서·감리 체크리스트·감리일지·사진과 동영상(3~5분)·품질시험성과 총괄표를 첨부해야 합니다.',
+          warn:'[주의] 정화조·주차·조경 기준 미달은 사용승인 지연으로 이어지고, 위반 사항은 이행강제금으로 반복 부과됩니다.' },
+        { t:'잔금·하자보수보증금 정산',
+          tip:'[건설산업기본법] 하자담보책임기간은 구조 5년(대형공공성 10년)·방수와 지붕 3년·급배수와 냉난방 2년·미장·타일·창호·도장 1년이므로 계약서에 명시하세요.',
+          warn:'[주의] 잔금을 다 주고 나면 하자 보수 요청이 어려우므로 공사비 5~10%를 하자보수보증금으로 유보하고 기한을 정하세요.' },
+        { t:'준공도면·보증서·설명서 인수',
+          tip:'[실무] 준공도면·구조도면·시험성적서·자재 보증서·설비 설명서를 모두 받고, 매립 배관·배선 사진을 도면과 함께 하자담보책임기간(최대 10년) 동안 보관하세요.',
+          warn:'[주의] 도면이 없으면 증축·수리 때마다 벽을 뜯어 확인해야 하고, A/S 연락처가 없으면 보증 기간 안에도 수리를 못 받습니다.' }
+      ]
+    }
+  ];
+
+  /* ================= 세부 점검 항목 ================= */
+  /* 키: '단계.항목번호' — 항목마다 현장에서 실제로 확인하는 세부 체크 */
+  var SUBS = {
+    '1.1': [
+      '등기부등본 갑구·을구에서 근저당·가압류·임차권 확인',
+      '토지이용계획확인서로 용도지역·건폐율·용적률 확인',
+      '지적도 경계와 현장 담장·울타리 위치 대조',
+      '지목(대·전·답·임야)과 실제 이용 상태 대조',
+      '공시지가·실거래가로 대지 단가와 총 토지비 산정'
+    ],
+    '1.2': [
+      '접한 도로의 폭(4m 이상)과 접면 길이(2m 이상) 확인',
+      '지적도상 도로인지 사실상 통행로인지 구분',
+      '진입로 통행에 대한 이웃·마을 동의 서면 확보',
+      '도로 폭·접면 길이를 줄자로 실측해 건축법 제44조와 대조',
+      '도로 굴착·포장 복구 조건과 도로점용허가 필요 여부 확인'
+    ],
+    '1.3': [
+      '취득세·등기비·채권 매입 등 취득 부대비용 계산',
+      '전기·상수도 인입 및 가설전력 비용 견적 확인',
+      '예비비 10%는 공사비 계좌와 분리해 보관',
+      '자금 집행 순서표(계약·기초·골조·준공) 작성',
+      '예비비 사용 기준(공사비 10% 초과 시 건축주 승인) 문서화',
+      '공사 중 화재·배상책임 보험 가입 여부와 비용 확인'
+    ],
+    '1.4': [
+      '가족 수·생활 동선으로 실 구성과 크기 검토',
+      '건폐율·용적률 기준으로 연면적·평형 확정',
+      '발코니 확장·다락·지하의 별도 면적과 비용 확인',
+      '건폐율·용적률 계산서로 최대 연면적 산정',
+      '구조별 표준 모듈 치수(예: 910·1,200mm)로 실 치수 정합성 확인'
+    ],
+    '1.5': [
+      '설계비 산정 근거와 지급 시기를 계약서에 명시',
+      '실시설계 도면·구조계산서·에너지절약계획서 포함 여부',
+      '설계 변경 가능 횟수와 추가 비용 조건 확인',
+      '건축사 자격·최근 업무 실적 확인',
+      '설계도서 목록(배치·평면·입면·단면·구조·설비·전기·상세도) 인수 확인',
+      '감리자 지정과 감리비 포함 여부 확인'
+    ],
+    '1.6': [
+      '세 곳 모두 같은 도면으로 견적 요청',
+      '항목별 단가서·물량 산출서 요구',
+      '전기·설비·폐기물·조경 포함 여부 대조',
+      '공사 기간과 지체상금 조항 비교',
+      '자재 브랜드·등급·규격을 견적서에 명기',
+      '가설·폐기물·양중(크레인)·준공청소비 포함 여부 확인'
+    ],
+    '1.7': [
+      '건축계획심의·경관심의 대상 여부 확인',
+      '건폐율·높이 제한을 도면에 반영했는지 확인',
+      '이웃 대지 경계 이격거리(일조·통풍) 확인',
+      '구조안전 확인서·지반조사서 등 허가 첨부 서류 목록화',
+      '에너지절약계획서 제출 대상 여부 확인'
+    ],
+    '1.8': [
+      '허가·착공신고·감리 중간검사 일정표 작성',
+      '착공신고 후 정해진 기간 안에 착공하는지 확인',
+      '기성금 지급일을 공정표와 맞춰 조정',
+      '감리자 지정과 감리계약서를 착공신고 때 제출했는지 확인',
+      '감리중간보고 시점을 공정표에 표시'
+    ],
+    '1.9': [
+      '대출 한도·실행일·이자 조건 확인',
+      '기성고 확인서를 받은 뒤 지급한다는 조항 명시',
+      '공정별 지급 비율(계약 10·기초 20·골조 30·준공 40 등) 합의',
+      '기성금 청구 서류(사진·산출서) 목록 정하기',
+      '지급 전 감리 확인서·공정률 산정서·세금계산서 확인',
+      '대출 실행일과 기성 지급일 일치 여부 확인'
+    ],
+    '1.10': [
+      '지반조사(보링) 결과와 설계 기초 형식 대조',
+      '중장비 진입로 폭·회전 반경 확인',
+      '전선·통신선 높이와 크레인 작업 반경 확인',
+      '잔토·자재 적치 공간 확보',
+      '지하수위·토질 주상도로 기초 형식(독립·줄·매트) 결정',
+      '인접 대지 경계와 급경사면 흙막이·안전 확인'
+    ],
+    '2.1': [
+      '가설 울타리·안전 통로 설치 범위 확인',
+      '가설전력·상수 인입 신청과 계량기 위치 확인',
+      '이웃 대지 침범·소음·분진 대책 협의',
+      '가설 울타리 높이와 비산먼지 덮개 확인',
+      '현장 사무소·자재 적치장·화장실 위치 정하기'
+    ],
+    '2.2': [
+      '터파기 깊이·폭을 도면과 실제로 측정해 대조',
+      '설계와 다른 지층·지하수 출현 시 감리 확인',
+      '잔토 반출 물량과 반출비가 계약에 포함됐는지 확인',
+      '터파기 바닥 지층·지내력을 감리 입회로 확인하고 사진 기록',
+      '법면 구배와 흙막이·안전난간 상태 확인'
+    ],
+    '2.3': [
+      '잡석 두께와 다짐 횟수(진동 롤러) 확인',
+      '버림 두께와 레벨(수평) 측정',
+      '우수관·배관 매립 위치를 도면과 대조',
+      '버림 레벨(수평)과 두께를 5m 간격으로 측정',
+      '기초·벽체 중심선 먹줄 위치 확인'
+    ],
+    '2.4': [
+      '철근 간격·직경·개수를 도면과 대조',
+      '피복두께 확보(기초 80mm 이상, 버팀대 설치)',
+      '정착·이음 길이와 겹침 위치 확인',
+      '타설 전 배근 사진·감리 확인서 확보',
+      '스페이서·고임대 간격(1m 내외)과 개수 확인',
+      '겹이음은 철근 지름의 40배 이상, 이음 위치 엇갈림 확인'
+    ],
+    '2.5': [
+      '레미콘 규격(강도)·슬럼프·시험성적서 확인',
+      '타설 일시·기온·타설량 기록',
+      '양생 기간(보통 5~7일) 중 하중·통행 금지',
+      '한중·서중 타설 시 보온·습윤 양생 조치',
+      '공시체 제작과 28일 압축강도 성적서 확인',
+      '타설 높이와 진동다짐(바이브레이터) 관리 확인'
+    ],
+    '2.6': [
+      '오수·우수·급수 배관 구배와 경로 촬영',
+      '되메우기 재료·다짐 상태 확인',
+      '지하 방수 바탕 처리와 겹침 폭 확인',
+      '배관 구배를 레벨기로 실측(1m당 1~2cm)',
+      '통수·만수시험 후 누수 확인',
+      '지하 외벽 방수 겹침과 보호층 시공 확인'
+    ],
+    '2.7': [
+      '바닥 단열재 등급·두께·이음부 밀착 확인',
+      '전기 매립 박스·배관 위치 확인',
+      '바닥 레벨(문턱·계단 높이) 기준점 확인',
+      '바닥 단열재 이음부 밀착과 테이프 마감 확인',
+      '바닥 레벨을 1m 간격으로 측정(±5mm)'
+    ],
+    '2.8': [
+      '층별 수직도·수평도 측정값 기록',
+      '접합부 앵커볼트·볼트 조임 상태 확인',
+      '구조 변경 시 구조기술사 검토서 확보',
+      '층고·개구부(창·문) 위치를 도면과 대조',
+      '목구조는 골조목 등급(2등급 이상)과 간격(406·610mm) 확인',
+      '철근 갈고리 각도(135도)와 개구부 보강근 확인'
+    ],
+    '2.9': [
+      '감리 확인서·공정률 산정서 받기',
+      '골조 균열·처짐·누수 흔적 육안 점검',
+      '기성금 청구액을 산출서와 대조한 뒤 지급',
+      '균열 폭을 균열게이지로 측정해 기록(0.3mm 기준)',
+      '감리중간보고서와 공정 사진·동영상 확보'
+    ],
+    '3.1': [
+      '단열재 등급·두께를 도면과 대조',
+      '이음부 밀착과 틈새 우레탄폼 충진 확인',
+      '단열재 고정(앵커·접착) 간격 확인',
+      '창호·모서리부 열교 차단 테이프 확인',
+      '방습층 이음 100mm·모서리 150mm 이상 겹침과 테이프 마감 확인',
+      '창호 주변·슬래브 접합부 등 열교 부위 연속 단열 확인'
+    ],
+    '3.2': [
+      '방수층 2겹 이상과 겹침 폭(10cm 내외) 확인',
+      '모서리·배관 관통부 보강 확인',
+      '욕실 담수 시험 48시간 후 누수 확인',
+      '지붕 물매와 드레인 주변 300mm 물매·드레인 높이(30mm 낮춤)·막힘 확인',
+      '도막 두께(평탄부 3mm·치켜올림 2mm)와 겹침 100mm 확인',
+      '담수시험 48시간 수위선 표시와 사진 기록'
+    ],
+    '3.3': [
+      '처마 물끊기와 용마루 마감 확인',
+      '지붕 아래 환기·통기층 확보',
+      '고정 못·피스 간격과 방수 테이프 확인',
+      '물매 1/3(싱글·기와)·1/4(금속) 이상 실측 확인',
+      '처마 빗물받이와 선홈통 연결 상태 확인',
+      '지붕 관통부(굴뚝·환기관) 방수 보강 확인'
+    ],
+    '3.4': [
+      '창호 에너지효율 등급(1~3등급) 확인',
+      '유리 두께·로이유리·아르곤 충전 여부',
+      '기밀테이프·실링 시공 상태 확인',
+      '창호 주변 단열 보충재·틈새 마감 확인',
+      '수직·수평 ±3mm와 대각선 길이 차 확인',
+      '사춤 충전(1:2~1:3 몰탈)과 코킹 폭 12~15mm 연속 시공 확인'
+    ],
+    '3.5': [
+      '하지 처리(방수지·통기층) 시공 확인',
+      '시공 순서(창호 → 외장재) 준수 확인',
+      '코너·이음부 실링과 배수구 확인',
+      '투습방수지 겹침(100mm 이상)과 테이프 마감 확인',
+      '외장재 고정 피스 간격과 못 노출 확인'
+    ],
+    '3.6': [
+      '콘센트·스위치 위치를 도면에 표시해 확인',
+      '배선 후 벽체 사진 촬영·보관',
+      '분전반 회로·차단기 용량 표 확인',
+      '접지와 누전차단기(30mA) 동작 시험',
+      '절연저항(0.1MΩ 이상)·접지저항(100Ω 이하) 측정값 확인',
+      '통신·TV·인터넷 약전 단자 위치 확인'
+    ],
+    '3.7': [
+      '급수 수압 테스트(8~10kg, 1시간) 확인',
+      '배관 경로 사진 촬영',
+      '바닥 난방 배관 피치와 분배기 위치 확인',
+      '보온재 두께와 이음부 시공 확인',
+      '수압시험 압력계 눈금과 유지시간(60분) 사진 기록',
+      '온수 도달 시간과 순환 상태 확인'
+    ],
+    '3.8': [
+      '급수 수압·온수 도달 시간 측정',
+      '배수 역류·트랩 냄새 확인',
+      '위생기구별 배수 구경 확인',
+      '모든 위생기구의 배수 속도와 역류 확인',
+      '통기관 인출 높이(지붕 위 150mm)와 막힘 확인',
+      '냉수·온수 압력 차이 확인'
+    ],
+    '3.9': [
+      '경량벽체 흡음재·이중 석고보드 시공 확인',
+      '배관이 지나는 벽의 차음 보강 확인',
+      '벽체 수직·평활도 확인',
+      '배관 관통부 방음·방진(패킹) 처리 확인',
+      '문틀·가벽 위치가 도면과 일치하는지 확인'
+    ],
+    '3.10': [
+      '석고 이음 테이핑과 코너 보강 확인',
+      '미장 두께와 건조 기간 확인',
+      '도장 전 함수율 측정',
+      '석고보드 이음과 코너 비드 시공 확인',
+      '미장 균열(0.3mm) 육안 점검',
+      '마감 전 함수율 10% 이하 확인'
+    ],
+    '4.1': [
+      '퍼티·샌딩 횟수 확인',
+      '벽지 이음과 몰딩 마감 확인',
+      '도장 시 온도·습도 조건 확인',
+      '몰딩·걸레받이 이음과 틈 확인',
+      '콘센트·스위치 주변 재단 상태 확인',
+      '도배 후 기포·이음선을 저녁 조명 아래에서 점검'
+    ],
+    '4.2': [
+      '바닥 수평과 들뜸(하자) 점검',
+      '줄눈 폭과 신축 줄눈 위치 확인',
+      '난방 배관 위에 맞는 자재인지 확인',
+      '바닥 평탄도(2m당 3mm 이내) 측정',
+      '문 여닫힘과 바닥 긁힘 확인',
+      '여분 자재(타일·마루) 보관'
+    ],
+    '4.3': [
+      '상판 높이(85cm 기준)·작업대 깊이 확인',
+      '후드 배기 경로와 역풍 방지 확인',
+      '콘센트 수량·위치 확인',
+      '수전·배수 연결 부위 누수 확인',
+      '식기세척기·인덕션 전용 회로 확인',
+      '수납장 수평과 서랍 레일 작동 확인'
+    ],
+    '4.4': [
+      '배수 트랩과 냄새 역류 확인',
+      '환기팬 풍량·소음 확인',
+      '방수 턱 높이와 문턱 물튀김 확인',
+      '바닥 물매(1/100)와 물 고임 확인',
+      '위생기구 연결부 누수(휴지) 확인',
+      '트랩 봉수 깊이(50mm 이상) 확인'
+    ],
+    '4.5': [
+      '모든 스위치·등기구를 하나씩 시험',
+      '3로 스위치·대기전력 차단 위치 확인',
+      '콘센트 접지·극성 확인',
+      '콘센트 전수 통전·극성 시험',
+      '조명 깜빡임과 디밍 호환 확인',
+      '대기전력 차단 스위치 작동 확인'
+    ],
+    '4.6': [
+      '계단 높이(18cm 이하)·디딤판(26cm 이상) 측정',
+      '난간 높이(90cm 이상)·흔들림 확인',
+      '문 하부 틈과 바닥 긁힘 확인',
+      '도어클로저·경첩 작동 확인',
+      '난간 간살 간격(10cm 이하) 확인',
+      '계단참과 유효폭(90cm 이상) 확인'
+    ],
+    '4.7': [
+      '환기 설비 풍량과 필터 상태 확인',
+      '저VOC 자재 시험성적서 확인',
+      '베이크아웃(2~3주) 후 실내공기질 측정',
+      '환기팬 풍량·소음을 설계 풍량과 비교',
+      '주방·욕실·드레스룸 환기 경로 확인',
+      '실내공기질 측정 결과(기준 이내) 확인'
+    ],
+    '4.8': [
+      '배수로·경계석·우수 유입 방향 확인',
+      '외부 콘센트·조명 방수 처리 확인',
+      '식재 위치와 수목 뿌리 공간 확인',
+      '대지 경계 배수로와 우수 유입 차단 확인',
+      '외부 조명·콘센트 방수 등급(IP65 이상) 확인',
+      '현관·테라스 단차와 배수 구배 확인'
+    ],
+    '4.9': [
+      '창호·문·타일·수전을 항목별로 시험',
+      '하자 목록에 사진 첨부',
+      '하자 접수 서면과 보수 기한 합의',
+      '타일 두들김과 줄눈·코킹 점검',
+      '수전·배수 누수와 물 고임 확인'
+    ],
+    '4.10': [
+      '세움터 사용승인 신청과 검사 일정 확인',
+      '정화조·주차·조경 기준 충족 확인',
+      '감리 완료 보고서 제출 확인',
+      '감리완료보고서·감리일지·사진과 동영상 제출 확인',
+      '정화조·주차·조경·에너지절약 이행 확인',
+      '건축물대장과 사용승인서 수령 확인'
+    ],
+    '4.11': [
+      '하자보수보증금 5~10% 유보 합의',
+      '보증 기간·보수 책임 범위 문서화',
+      '잔금 지급 전 하자 보수 완료 확인',
+      '하자보수보증금 액수와 반환 시점을 계약서에 명시',
+      '공종별 하자담보책임기간 문서화',
+      '보증보험·이행증권 가입 여부 확인'
+    ],
+    '4.12': [
+      '준공도면·구조도면 사본 인수',
+      '시험성적서·자재 보증서 인수',
+      '보일러·환기·CCTV 설명서와 A/S 연락처',
+      '매립 배관·배선 사진을 도면 번호와 함께 인수',
+      '에너지절약계획서와 단열재 성적서 인수',
+      '하자 접수처와 A/S 연락처 목록 정리'
+    ]
+  };
+
+  var checked = {};
+  var subChecked = {};
+  STAGES.forEach(function(st){
+    st.items.forEach(function(it, i){
+      it.key = 'tantan_chk_' + st.id + '_' + (i + 1);
+      checked[it.key] = (store.get(it.key) === '1');
+      var list = SUBS[st.id + '.' + (i + 1)] || [];
+      it.subItems = list.map(function(txt, si){
+        var k = 'tantan_sub_' + st.id + '_' + (i + 1) + '_' + (si + 1);
+        subChecked[k] = (store.get(k) === '1');
+        return { key: k, t: txt };
+      });
+    });
+  });
+
+  function buildChecklist(){
+    var wrap = document.getElementById('clWrap');
+    STAGES.forEach(function(st){
+      var sec = document.createElement('section');
+      sec.className = 'stage';
+      sec.setAttribute('data-stage-sec', String(st.id));
+
+      var pad = st.id < 10 ? '0' + st.id : String(st.id);
+      sec.innerHTML =
+        '<div class="stage-h">' +
+          '<div class="stage-top">' +
+            '<span class="stage-no">STAGE ' + pad + '</span>' +
+            '<span class="stamp">완료</span>' +
+          '</div>' +
+          '<h2>' + esc(st.name) + '</h2>' +
+          '<p class="stage-sub">' + esc(st.sub) + '</p>' +
+          '<div class="stage-prog">' +
+            '<div class="stage-bar"><span data-sfill></span></div>' +
+            '<span class="stage-cnt"><b data-cnt="' + st.id + '">0</b>/' + st.items.length +
+              '<i class="stage-subcnt" data-scnt="' + st.id + '"></i></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="items"></div>';
+
+      var list = sec.querySelector('.items');
+
+      st.items.forEach(function(it, idx){
+        var row = document.createElement('article');
+        var subs = it.subItems || [];
+        var sDone = 0;
+        subs.forEach(function(s){ if(subChecked[s.key]) sDone++; });
+        row.className = 'item' + (checked[it.key] ? ' done' : '') + (subs.length && sDone === subs.length ? ' sub-full' : '');
+        row.setAttribute('data-key', it.key);
+
+        var subHTML = '';
+        if(subs.length){
+          var rows = '';
+          subs.forEach(function(s){
+            var on = subChecked[s.key];
+            rows +=
+              '<button class="sub-item' + (on ? ' on' : '') + '" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-sub="' + s.key + '">' +
+                '<span class="sub-box" aria-hidden="true"></span>' +
+                '<span class="sub-txt">' + esc(s.t) + '</span>' +
+              '</button>';
+          });
+          subHTML =
+            '<div class="m-sub">' +
+              '<div class="m-sub-h"><span>세부 점검</span><b data-subb="' + it.key + '"' + (sDone === subs.length ? ' class="full"' : '') + '>' + sDone + '/' + subs.length + '</b></div>' +
+              '<div class="sub-list">' + rows + '</div>' +
+            '</div>';
+        }
+
+        row.innerHTML =
+          '<div class="item-row">' +
+            '<button class="chk" type="button" role="checkbox" aria-checked="' + (checked[it.key] ? 'true' : 'false') + '" aria-label="' + esc(it.t) + ' 완료 표시"></button>' +
+            '<button class="item-main" type="button" aria-expanded="false">' +
+              '<span class="num">' + st.id + '.' + (idx + 1) + '</span>' +
+              '<span class="im-txt">' +
+                '<span class="txt">' + esc(it.t) + '</span>' +
+                (subs.length ? '<span class="sub-badge" data-subbadge="' + it.key + '">세부 ' + sDone + '/' + subs.length + (sDone === subs.length ? ' 완료' : '') + '</span>' : '') +
+              '</span>' +
+              '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<div class="manual"><div class="manual-in"><div class="manual-pad">' +
+            '<div class="m-head">집짓고 시공 매뉴얼</div>' +
+            '<div class="m-row tip"><span class="m-lbl">TIP</span><p>' + esc(it.tip) + '</p></div>' +
+            '<div class="m-row warn"><span class="m-lbl">주의</span><p>' + esc(it.warn) + '</p></div>' +
+            subHTML +
+          '</div></div></div>';
+
+        var chk = row.querySelector('.chk');
+        var main = row.querySelector('.item-main');
+
+        chk.addEventListener('click', function(e){
+          e.stopPropagation();
+          toggleItem(it, row);
+        });
+        main.addEventListener('click', function(){
+          var open = row.classList.toggle('open');
+          main.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        var subBtns = row.querySelectorAll('.sub-item');
+        for(var sb=0; sb<subBtns.length; sb++){
+          subBtns[sb].addEventListener('click', function(e){
+            e.stopPropagation();
+            toggleSub(it, this);
+          });
+        }
+
+        list.appendChild(row);
+      });
+
+      wrap.appendChild(sec);
+    });
+  }
+
+  function toggleItem(it, row){
+    var v = !checked[it.key];
+    checked[it.key] = v;
+    store.set(it.key, v ? '1' : '0');
+    row.classList.toggle('done', v);
+    row.querySelector('.chk').setAttribute('aria-checked', v ? 'true' : 'false');
+    refreshProgress();
+  }
+
+  function toggleSub(it, btn){
+    var k = btn.getAttribute('data-sub');
+    var v = !subChecked[k];
+    subChecked[k] = v;
+    store.set(k, v ? '1' : '0');
+    btn.classList.toggle('on', v);
+    btn.setAttribute('aria-checked', v ? 'true' : 'false');
+    refreshProgress();
+  }
+
+  function refreshProgress(){
+    var done = 0, total = 0;
+    var subDone = 0, subTotal = 0;
+    STAGES.forEach(function(st){
+      var d = 0, sd = 0, sn = 0;
+      st.items.forEach(function(it){
+        if(checked[it.key]) d++;
+        var subs = it.subItems || [];
+        var si = 0;
+        for(var s=0; s<subs.length; s++){ if(subChecked[subs[s].key]) si++; }
+        sd += si;
+        sn += subs.length;
+
+        var row = document.querySelector('[data-key="' + it.key + '"]');
+        if(row && subs.length){
+          var badge = row.querySelector('[data-subbadge]');
+          var complete = si === subs.length;
+          if(badge){
+            badge.textContent = '세부 ' + si + '/' + subs.length + (complete ? ' 완료' : '');
+          }
+          var chip = row.querySelector('[data-subb]');
+          if(chip){
+            chip.textContent = si + '/' + subs.length;
+            chip.classList.toggle('full', complete);
+          }
+          row.classList.toggle('sub-full', complete);
+        }
+      });
+      var n = st.items.length;
+      done += d;
+      total += n;
+      subDone += sd;
+      subTotal += sn;
+      var sec = document.querySelector('[data-stage-sec="' + st.id + '"]');
+      if(sec){
+        var cnt = sec.querySelector('[data-cnt="' + st.id + '"]');
+        if(cnt) cnt.textContent = String(d);
+        var scnt = sec.querySelector('[data-scnt="' + st.id + '"]');
+        if(scnt) scnt.textContent = sn ? ' · 세부 ' + sd + '/' + sn : '';
+        var fill = sec.querySelector('[data-sfill]');
+        if(fill) fill.style.width = (d / n * 100) + '%';
+        sec.classList.toggle('done', d === n);
+        sec.classList.toggle('full', d === n);
+      }
+    });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var subPct = subTotal ? Math.round(subDone / subTotal * 100) : 0;
+    document.getElementById('hFill').style.width = pct + '%';
+    document.getElementById('hText').textContent = '주요 ' + done + '/' + total + ' · 세부 ' + subDone + '/' + subTotal;
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = '주요 ' + done + ' / ' + total + ' 완료';
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('subFill').style.width = subPct + '%';
+    document.getElementById('subText').textContent = '세부 점검 ' + subDone + ' / ' + subTotal;
+    document.getElementById('subPct').textContent = subPct + '%';
+  }
+
+  document.getElementById('filterBtn').addEventListener('click', function(){
+    var btn = this;
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('clWrap').classList.toggle('filtering', on);
+  });
+
+  /* ================= calculator ================= */
+  var STRUCTS = [
+    { key:'wood', name:'경량목구조', per:5500000, note:'공기 짧고 자재비가 안정적입니다. 2~3층 주택에 가장 흔한 방식.' },
+    { key:'rc', name:'철근콘크리트', per:6800000, note:'내구·차음·방수에 유리하지만 공기가 길고 비용이 높습니다.' },
+    { key:'steel', name:'스틸하우스', per:6000000, note:'정밀 시공과 내진에 유리합니다. 단열 설계가 관건입니다.' }
+  ];
+  var GRADES = [
+    { key:'basic', name:'실속형', f:0.92, note:'표준 자재와 기본 마감. 예산을 아끼는 조합.' },
+    { key:'std', name:'표준형', f:1.00, note:'브랜드 자재와 일반적인 마감. 가장 무난한 기준.' },
+    { key:'high', name:'고급형', f:1.22, note:'수입·특수 자재, 맞춤 마감. 평당 단가가 크게 올라갑니다.' }
+  ];
+
+  var calc = {
+    area: 35,
+    struct: 'wood',
+    grade: 'std'
+  };
+  (function loadCalc(){
+    var a = parseInt(digits(store.get('tantan_cost_area') || ''), 10);
+    if(a >= 20 && a <= 60) calc.area = a;
+    var s = store.get('tantan_cost_struct');
+    if(s && findStruct(s)) calc.struct = s;
+    var g = store.get('tantan_cost_grade');
+    if(g && findGrade(g)) calc.grade = g;
+  })();
+
+  function findStruct(k){
+    for(var i=0;i<STRUCTS.length;i++){ if(STRUCTS[i].key === k) return STRUCTS[i]; }
+    return null;
+  }
+  function findGrade(k){
+    for(var i=0;i<GRADES.length;i++){ if(GRADES[i].key === k) return GRADES[i]; }
+    return null;
+  }
+
+  var PAY_STAGES = [
+    { name:'계약금', pct:15, cls:'s1' },
+    { name:'기초 완료', pct:25, cls:'s2' },
+    { name:'골조 완료', pct:35, cls:'s3' },
+    { name:'준공·잔금', pct:25, cls:'s4' }
+  ];
+
+  function payAmounts(build){
+    var out = [];
+    var acc = 0;
+    for(var i=0;i<PAY_STAGES.length;i++){
+      var amt;
+      if(i === PAY_STAGES.length - 1){ amt = build - acc; }
+      else { amt = r10k(build * PAY_STAGES[i].pct / 100); }
+      acc += amt;
+      out.push(amt);
+    }
+    return out;
+  }
+
+  function calcValues(){
+    var s = findStruct(calc.struct);
+    var g = findGrade(calc.grade);
+    var perPyeong = s.per * g.f;
+    var build = r10k(calc.area * perPyeong);
+    var design = Math.max(r10k(build * 0.045), 7000000);
+    var supervise = Math.max(r10k(build * 0.018), 3000000);
+    var permit = 4500000;
+    var etc = design + supervise + permit;
+    return {
+      area: calc.area,
+      structName: s.name,
+      gradeName: g.name,
+      perPyeong: perPyeong,
+      build: build,
+      design: design,
+      supervise: supervise,
+      permit: permit,
+      etc: etc,
+      total: build + etc
+    };
+  }
+
+  function renderCalc(){
+    var v = calcValues();
+    var areaEl = document.getElementById('area');
+    if(areaEl.value !== String(calc.area)) areaEl.value = String(calc.area);
+    document.getElementById('areaOut').textContent = calc.area + '평';
+    document.getElementById('buildOut').textContent = won(v.build);
+    document.getElementById('perOut').textContent = '평당 ' + fmt(Math.round(v.perPyeong / 10000)) + '만원 · ' + v.structName + ' / ' + v.gradeName;
+    document.getElementById('designOut').textContent = won(v.etc);
+    document.getElementById('totalOut').textContent = won(v.total);
+
+    var noteS = document.getElementById('structNote');
+    var s = findStruct(calc.struct);
+    if(noteS) noteS.textContent = s.note;
+    var noteG = document.getElementById('gradeNote');
+    var g = findGrade(calc.grade);
+    if(noteG) noteG.textContent = g.note;
+
+    var bar = document.getElementById('payBar');
+    var list = document.getElementById('payList');
+    var barHTML = '';
+    var listHTML = '';
+    var amts = payAmounts(v.build);
+    for(var i=0;i<PAY_STAGES.length;i++){
+      var ps = PAY_STAGES[i];
+      var amt = amts[i];
+      barHTML += '<span class="' + ps.cls + '" style="width:' + ps.pct + '%"></span>';
+      listHTML +=
+        '<div class="pay-row">' +
+          '<span class="pay-dot ' + ps.cls + '" style="background:var(--terra);opacity:' + (0.35 + i * 0.2) + '"></span>' +
+          '<span class="pay-nm">' + ps.name + '</span>' +
+          '<span class="pay-pc">' + ps.pct + '%</span>' +
+          '<span class="pay-amt">' + won(amt) + '</span>' +
+        '</div>';
+    }
+    bar.innerHTML = barHTML;
+    list.innerHTML = listHTML;
+
+    renderPremium();
+  }
+
+  (function initCalcUI(){
+    document.getElementById('area').addEventListener('input', function(){
+      calc.area = parseInt(this.value, 10) || 35;
+      renderCalc();
+    });
+    document.getElementById('area').addEventListener('change', function(){
+      store.set('tantan_cost_area', String(calc.area));
+    });
+
+    var sBtns = document.querySelectorAll('#structSeg .seg-btn');
+    for(var i=0;i<sBtns.length;i++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          calc.struct = btn.getAttribute('data-key');
+          for(var k=0;k<sBtns.length;k++){
+            sBtns[k].setAttribute('aria-pressed', sBtns[k] === btn ? 'true' : 'false');
+          }
+          store.set('tantan_cost_struct', calc.struct);
+          renderCalc();
+        });
+      })(sBtns[i]);
+    }
+
+    var gBtns = document.querySelectorAll('#gradeSeg .seg-btn');
+    for(var j=0;j<gBtns.length;j++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          calc.grade = btn.getAttribute('data-key');
+          for(var k=0;k<gBtns.length;k++){
+            gBtns[k].setAttribute('aria-pressed', gBtns[k] === btn ? 'true' : 'false');
+          }
+          store.set('tantan_cost_grade', calc.grade);
+          renderCalc();
+        });
+      })(gBtns[j]);
+    }
+
+    document.getElementById('toBudget').addEventListener('click', function(){
+      var v = calcValues();
+      store.set('tantan_budget', String(v.build));
+      renderBudget();
+      toast('예산을 ' + won(v.build) + '으로 설정했습니다');
+      setTab('exp');
+    });
+  })();
+
+  /* ================= premium ================= */
+  function isUnlocked(){ return store.get('tantan_cost_unlocked') === '1'; }
+
+  function setUnlocked(){
+    store.set('tantan_cost_unlocked', '1');
+    renderPremium();
+  }
+
+  function lockedHTML(){
+    return '' +
+      '<div class="lock-box">' +
+        '<svg class="lock-ico" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<rect x="4.5" y="10" width="15" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>' +
+          '<path d="M8 10V7.6a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+          '<circle cx="12" cy="15.2" r="1.3" fill="currentColor"/>' +
+        '</svg>' +
+        '<h3>상세 견적서 &amp; 계약서 독소조항 체크표 열람</h3>' +
+        '<p>공종별 상세 내역(7개)과 계약서에서 반드시 빼야 할 조항 8개, 그리고 지금 조건 그대로의 견적 요약 파일.</p>' +
+        '<div class="unlock-btns">' +
+          '<button class="btn primary" type="button" data-act="ad">보상형 광고 시청 (데모)</button>' +
+          '<button class="btn ghost" type="button" data-act="pay">10 π 결제 (데모)</button>' +
+        '</div>' +
+        '<p class="tiny" style="margin-top:10px">Pi App Studio에서는 Pi Ad Network 보상형 광고 또는 Pi 결제로 연결됩니다.</p>' +
+      '</div>';
+  }
+
+  function detailLines(v){
+    var mix = [
+      ['가설·토공', 6],
+      ['기초·골조', 28],
+      ['외벽·지붕', 18],
+      ['창호·단열', 14],
+      ['설비·전기', 12],
+      ['내부 마감', 17],
+      ['조경·부대', 5]
+    ];
+    var out = [];
+    var acc = 0;
+    for(var i=0;i<mix.length;i++){
+      var amt = i === mix.length - 1 ? (v.build - acc) : r10k(v.build * mix[i][1] / 100);
+      acc += amt;
+      out.push([mix[i][0], mix[i][1], amt]);
+    }
+    return out;
+  }
+
+  var CLAUSES = [
+    ['추가공사비 단가 미기재', '설계변경 시 단가표(품셈) 없이 “협의”로만 적힌 조항은 나중에 부르는 게 값이 됩니다.'],
+    ['지체상금 조항 없음', '공사가 늦어질 때 시공사가 물어야 할 지체상금률과 상한을 계약서에 넣으세요.'],
+    ['기성금 지급 기준 불명확', '공정률 확인 주체와 검사 기준, 지급 기한을 정해야 공사가 멈추지 않습니다.'],
+    ['자재 “동등품 이상” 조항', '브랜드·등급을 지정하지 않은 동등품 조항은 실제로는 하향 시공으로 이어집니다.'],
+    ['하자보수 기간·보증금 누락', '구조체·방수·마감별 보수 기간과 하자보수보증금 비율을 명시하세요.'],
+    ['물가변동 미반영', '자재비·유류비 상승분 조정 기준이 없으면 공사 중 추가 청구의 근거가 됩니다.'],
+    ['해지 시 정산 기준 없음', '계약 해지 때 기성 정산과 위약금을 어떻게 계산하는지 미리 정해야 합니다.'],
+    ['관할 법원·분쟁 조항', '시공사 소재지 관할로 정해져 있으면 건축주가 소송에서 불리해집니다.']
+  ];
+
+  function unlockedHTML(v){
+    var rows = detailLines(v);
+    var tableRows = '';
+    for(var i=0;i<rows.length;i++){
+      tableRows += '<tr><td>' + rows[i][0] + '</td><td class="amt">' + rows[i][1] + '%</td><td class="amt">' + won(rows[i][2]) + '</td></tr>';
+    }
+    var clauseHTML = '';
+    for(var c=0;c<CLAUSES.length;c++){
+      clauseHTML +=
+        '<div class="clause"><span class="cn">' + (c + 1) + '</span>' +
+        '<div><b>' + CLAUSES[c][0] + '</b><span>' + CLAUSES[c][1] + '</span></div></div>';
+    }
+    return '' +
+      '<div class="prem-head">' +
+        '<h3>상세 견적서 &amp; 계약서 독소조항 체크표</h3>' +
+        '<span class="badge">잠금 해제됨</span>' +
+      '</div>' +
+      '<p class="body">' + v.area + '평 · ' + v.structName + ' · ' + v.gradeName + ' 기준입니다.</p>' +
+      '<table class="qtable"><thead><tr><th>공종</th><th style="text-align:right">비중</th><th style="text-align:right">금액</th></tr></thead><tbody>' +
+        tableRows +
+      '</tbody></table>' +
+      '<p class="tiny" style="margin-top:8px">합계 ' + won(v.build) + ' (건축공사비). 설계·감리·인허가 ' + won(v.etc) + ' 별도.</p>' +
+      '<div class="divider"></div>' +
+      '<div class="eyebrow">계약서 독소조항 8</div>' +
+      '<div style="margin-top:6px">' + clauseHTML + '</div>' +
+      '<div class="divider"></div>' +
+      '<button class="btn dark" type="button" data-act="download">견적 요약 파일로 저장 (HTML)</button>' +
+      '<p class="tiny" style="margin-top:8px">지금 설정한 조건과 체크리스트 진행률, 지출 합계가 함께 담깁니다.</p>';
+  }
+
+  function renderPremium(){
+    var host = document.getElementById('premium');
+    if(!host) return;
+    var v = calcValues();
+    host.innerHTML = isUnlocked() ? unlockedHTML(v) : lockedHTML();
+  }
+
+  document.getElementById('premium').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!b) return;
+    var act = b.getAttribute('data-act');
+    if(act === 'ad') openAd();
+    else if(act === 'pay') openPay();
+    else if(act === 'download') downloadSummary();
+  });
+
+  /* ================= expenses ================= */
+  var EXP_PREFIX = 'tantan_exp_';
+  var STAGE_NAMES = { '0':'기타', '1':'준비', '2':'기초·골조', '3':'외벽·내부', '4':'마감·준공' };
+
+  function loadExpenses(){
+    var out = [];
+    var keys = store.keys();
+    for(var i=0;i<keys.length;i++){
+      var k = keys[i];
+      if(k.indexOf(EXP_PREFIX) !== 0) continue;
+      try{
+        var o = JSON.parse(store.get(k));
+        if(o && o.id && typeof o.amt === 'number') out.push(o);
+      }catch(e){}
+    }
+    out.sort(function(a,b){ return (b.ts || 0) - (a.ts || 0); });
+    return out;
+  }
+
+  function getBudget(){
+    var v = parseInt(digits(store.get('tantan_budget') || ''), 10);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function renderBudget(){
+    var budget = getBudget();
+    var spent = 0;
+    var items = loadExpenses();
+    for(var i=0;i<items.length;i++) spent += items[i].amt;
+
+    document.getElementById('budgetOut').textContent = budget > 0 ? won(budget) : '미설정';
+    document.getElementById('spentOut').textContent = won(spent);
+
+    var fill = document.getElementById('spendFill');
+    var rem = document.getElementById('remainOut');
+    if(budget > 0){
+      var pct = Math.min(100, Math.round(spent / budget * 100));
+      fill.style.width = pct + '%';
+      fill.style.background = spent > budget ? 'var(--terra)' : 'linear-gradient(90deg,var(--blue),var(--terra))';
+      var diff = budget - spent;
+      if(diff >= 0){
+        rem.textContent = '예산의 ' + Math.round(spent / budget * 100) + '% · ' + won(diff) + ' 남음';
+        rem.style.color = '';
+      }else{
+        rem.textContent = '예산 초과 ' + won(-diff);
+        rem.style.color = 'var(--terra-deep)';
+      }
+    }else{
+      fill.style.width = '0%';
+      rem.textContent = '예산을 입력하면 잔액이 표시됩니다';
+      rem.style.color = '';
+    }
+  }
+
+  function renderExpenses(){
+    var host = document.getElementById('expList');
+    var items = loadExpenses();
+    if(!items.length){
+      host.innerHTML = '<div class="empty">아직 기록한 지출이 없습니다.<br>공정별로 나간 돈을 위에서 추가해 보세요.</div>';
+      renderBudget();
+      return;
+    }
+    var html = '';
+    for(var i=0;i<items.length;i++){
+      var it = items[i];
+      var d = new Date(it.ts || Date.now());
+      var p = function(x){ return (x < 10 ? '0' : '') + x; };
+      var dateStr = d.getFullYear() + '.' + p(d.getMonth()+1) + '.' + p(d.getDate());
+      html +=
+        '<div class="exp-row">' +
+          '<span class="exp-badge">' + esc(STAGE_NAMES[String(it.stage)] || '기타') + '</span>' +
+          '<div class="exp-main"><b>' + esc(it.desc) + '</b><span>' + dateStr + '</span></div>' +
+          '<span class="exp-amt">' + fmt(it.amt) + '원</span>' +
+          '<button class="del" type="button" data-id="' + esc(it.id) + '">삭제</button>' +
+        '</div>';
+    }
+    host.innerHTML = html;
+
+    var dels = host.querySelectorAll('.del');
+    for(var j=0;j<dels.length;j++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          if(btn.getAttribute('data-arm') === '1'){
+            store.remove(EXP_PREFIX + btn.getAttribute('data-id'));
+            renderExpenses();
+            toast('지출을 삭제했습니다');
+            return;
+          }
+          btn.setAttribute('data-arm', '1');
+          btn.textContent = '한 번 더';
+          btn.classList.add('armed');
+          setTimeout(function(){
+            if(document.body.contains(btn) && btn.getAttribute('data-arm') === '1'){
+              btn.setAttribute('data-arm', '');
+              btn.textContent = '삭제';
+              btn.classList.remove('armed');
+            }
+          }, 2600);
+        });
+      })(dels[j]);
+    }
+    renderBudget();
+  }
+
+  document.getElementById('expForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var stage = document.getElementById('expStage').value;
+    var desc = document.getElementById('expDesc').value.trim();
+    var amtRaw = document.getElementById('expAmt').value;
+    var amt = parseInt(digits(amtRaw), 10);
+    var err = document.getElementById('expErr');
+
+    if(!desc){
+      err.textContent = '내용을 입력해 주세요.';
+      return;
+    }
+    if(!amt || amt <= 0){
+      err.textContent = '금액을 숫자로 입력해 주세요.';
+      return;
+    }
+    err.textContent = '';
+
+    var id = 'e' + Date.now().toString(36) + Math.floor(Math.random() * 10000).toString(36);
+    var obj = { id: id, stage: stage, desc: desc, amt: amt, ts: Date.now() };
+    store.set(EXP_PREFIX + id, JSON.stringify(obj));
+
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmt').value = '';
+    document.getElementById('expDesc').focus();
+    renderExpenses();
+    toast(fmt(amt) + '원을 기록했습니다');
+  });
+
+  (function initBudget(){
+    var editBtn = document.getElementById('budgetEdit');
+    var box = document.getElementById('budgetEditBox');
+    var input = document.getElementById('budgetInput');
+
+    editBtn.addEventListener('click', function(){
+      box.hidden = !box.hidden;
+      if(!box.hidden){
+        var b = getBudget();
+        input.value = b > 0 ? fmt(b) : '';
+        input.focus();
+      }
+    });
+
+    input.addEventListener('input', function(){
+      var d = digits(this.value);
+      this.value = d ? fmt(parseInt(d, 10)) : '';
+    });
+
+    document.getElementById('budgetSave').addEventListener('click', function(){
+      var v = parseInt(digits(input.value), 10);
+      if(!v || v <= 0){
+        toast('예산 금액을 입력해 주세요');
+        return;
+      }
+      store.set('tantan_budget', String(v));
+      box.hidden = true;
+      renderBudget();
+      toast('예산을 ' + won(v) + '으로 저장했습니다');
+    });
+  })();
+
+  (function initExpAmt(){
+    var amt = document.getElementById('expAmt');
+    amt.addEventListener('input', function(){
+      var d = digits(this.value);
+      this.value = d ? fmt(parseInt(d, 10)) : '';
+    });
+  })();
+
+  /* ================= partners ================= */
+  (function initInquiry(){
+    var region = document.getElementById('inqRegion');
+    var area = document.getElementById('inqArea');
+    var struct = document.getElementById('inqStruct');
+    var when = document.getElementById('inqWhen');
+    var phone = document.getElementById('inqPhone');
+    var err = document.getElementById('inqErr');
+
+    var savedRegion = store.get('tantan_inq_region');
+    if(savedRegion) region.value = savedRegion;
+    var savedArea = store.get('tantan_inq_area');
+    if(savedArea) area.value = savedArea;
+    var savedStruct = store.get('tantan_inq_struct');
+    if(savedStruct) struct.value = savedStruct;
+    var savedWhen = store.get('tantan_inq_when');
+    if(savedWhen) when.value = savedWhen;
+
+    region.addEventListener('change', function(){ store.set('tantan_inq_region', region.value.trim()); });
+    area.addEventListener('change', function(){ store.set('tantan_inq_area', digits(area.value)); });
+    struct.addEventListener('change', function(){ store.set('tantan_inq_struct', struct.value); });
+    when.addEventListener('change', function(){ store.set('tantan_inq_when', when.value); });
+
+    document.getElementById('inqForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var r = region.value.trim();
+      var a = digits(area.value);
+      if(!r){
+        err.textContent = '지역을 입력해 주세요.';
+        return;
+      }
+      if(!a || parseInt(a, 10) < 10){
+        err.textContent = '평수를 10 이상으로 입력해 주세요.';
+        return;
+      }
+      err.textContent = '';
+      store.set('tantan_inq_region', r);
+      store.set('tantan_inq_area', a);
+
+      openSheet('무료 비교 견적 (데모)', '' +
+        '<p>데모 모드입니다. 아래 내용은 실제 제휴사에 전송되지 않고 이 기기에만 저장됩니다.</p>' +
+        '<div class="summary">' +
+          '<div><span>지역</span><b>' + esc(r) + '</b></div>' +
+          '<div><span>연면적</span><b>' + a + '평</b></div>' +
+          '<div><span>구조</span><b>' + esc(struct.value) + '</b></div>' +
+          '<div><span>착공 시기</span><b>' + esc(when.value) + '</b></div>' +
+          '<div><span>연락처</span><b>' + (phone.value.trim() ? esc(phone.value.trim()) : '미입력') + '</b></div>' +
+        '</div>' +
+        '<p class="tiny">실제 앱에서는 이 내용이 제휴 건축사·시공사 3곳으로 전달되고, 이 앱은 성사 시 리드 수수료를 받습니다.</p>' +
+        '<button class="btn primary" type="button" data-act="close" style="margin-top:12px">확인</button>');
+    });
+  })();
+
+  /* ================= sheet ================= */
+  var scrim = document.getElementById('scrim');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var sheetBody = document.getElementById('sheetBody');
+  var adTimer = null;
+
+  function openSheet(title, html){
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = html;
+    scrim.hidden = false;
+    document.body.classList.add('locked');
+  }
+  function closeSheet(){
+    scrim.hidden = true;
+    document.body.classList.remove('locked');
+    if(adTimer){ clearInterval(adTimer); adTimer = null; }
+    sheetBody.innerHTML = '';
+  }
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  scrim.addEventListener('click', function(e){ if(e.target === scrim) closeSheet(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !scrim.hidden) closeSheet(); });
+
+  sheetBody.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!b) return;
+    var act = b.getAttribute('data-act');
+    if(act === 'close') closeSheet();
+    else if(act === 'download') downloadSummary();
+    else if(act === 'paid') completePay();
+  });
+
+  function openAd(){
+    openSheet('보상형 광고 (데모)', '' +
+      '<div class="adwrap">' +
+        '<div class="adframe">' +
+          '<div class="adspinner"></div>' +
+          '<div class="ad-brand">PI AD NETWORK · DEMO</div>' +
+          '<p class="ad-copy">광고 시청 중… 남은 시간 <b id="adCd">5</b>초</p>' +
+        '</div>' +
+        '<div class="ad-bar"><span id="adBar"></span></div>' +
+        '<p class="tiny" style="margin-top:10px">실제 앱에서는 보상형 광고 30초 시청 후 잠금이 해제됩니다. 이 프로토타입은 5초로 줄였습니다.</p>' +
+      '</div>');
+
+    var left = 5;
+    if(adTimer){ clearInterval(adTimer); }
+    adTimer = setInterval(function(){
+      left--;
+      var cd = document.getElementById('adCd');
+      var bar = document.getElementById('adBar');
+      if(cd) cd.textContent = String(Math.max(left, 0));
+      if(bar) bar.style.width = (((5 - left) / 5) * 100) + '%';
+      if(left <= 0){
+        clearInterval(adTimer);
+        adTimer = null;
+        setUnlocked();
+        openSheet('시청 완료', '' +
+          '<div class="done-wrap">' +
+            '<div class="done-mark">✓</div>' +
+            '<h3>잠금이 해제되었습니다</h3>' +
+            '<p>상세 견적서와 계약서 독소조항 체크표를 지금 볼 수 있습니다.</p>' +
+            '<button class="btn primary" type="button" data-act="close">확인</button>' +
+          '</div>');
+      }
+    }, 1000);
+  }
+
+  function openPay(){
+    var v = calcValues();
+    openSheet('10 π 결제 (데모)', '' +
+      '<div class="pi">10 π</div>' +
+      '<p>Pi Browser 결제 시뮬레이션입니다. 실제로 π가 차감되지 않습니다.</p>' +
+      '<div class="pay-card">' +
+        '<div><span>상품</span><b>상세 견적서 &amp; 독소조항 체크표</b></div>' +
+        '<div><span>대상 견적</span><b>' + v.area + '평 · ' + v.structName + '</b></div>' +
+        '<div><span>결제 금액</span><b>10 π</b></div>' +
+      '</div>' +
+      '<div class="row">' +
+        '<button class="btn ghost" type="button" data-act="close">취소</button>' +
+        '<button class="btn primary" type="button" data-act="paid">10 π 결제 (데모)</button>' +
+      '</div>');
+  }
+
+  function completePay(){
+    setUnlocked();
+    openSheet('결제 완료 (데모)', '' +
+      '<div class="done-wrap">' +
+        '<div class="done-mark">π</div>' +
+        '<h3>10 π 결제가 완료되었습니다</h3>' +
+        '<p>데모 결제입니다. 실제 차감은 없었습니다.</p>' +
+        '<button class="btn primary" type="button" data-act="close">확인</button>' +
+      '</div>');
+  }
+
+  /* ================= download ================= */
+  function downloadSummary(){
+    var v = calcValues();
+    var done = 0, total = 0, subDone = 0, subTotal = 0;
+    STAGES.forEach(function(st){
+      st.items.forEach(function(it){
+        total++;
+        if(checked[it.key]) done++;
+        var subs = it.subItems || [];
+        subTotal += subs.length;
+        for(var s=0; s<subs.length; s++){ if(subChecked[subs[s].key]) subDone++; }
+      });
+    });
+    var items = loadExpenses();
+    var spent = 0;
+    for(var i=0;i<items.length;i++) spent += items[i].amt;
+    var budget = getBudget();
+
+    var payRows = '';
+    var payAmts = payAmounts(v.build);
+    for(var p=0;p<PAY_STAGES.length;p++){
+      payRows += '<tr><td>' + PAY_STAGES[p].name + '</td><td>' + PAY_STAGES[p].pct + '%</td><td style="text-align:right">' +
+        won(payAmts[p]) + '</td></tr>';
+    }
+    var detailRows = '';
+    var lines = detailLines(v);
+    for(var d=0;d<lines.length;d++){
+      detailRows += '<tr><td>' + lines[d][0] + '</td><td>' + lines[d][1] + '%</td><td style="text-align:right">' + won(lines[d][2]) + '</td></tr>';
+    }
+
+    var html =
+      '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>탄탄 주택 견적 요약</title>' +
+      '<style>body{font-family:-apple-system,"Malgun Gothic",sans-serif;color:#1e2a35;max-width:640px;margin:32px auto;padding:0 18px;line-height:1.6}' +
+      'h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:26px 0 6px;border-bottom:2px solid #ae5038;padding-bottom:4px}' +
+      '.meta{color:#7b838a;font-size:12px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 2px;border-bottom:1px solid #e6e0d4;text-align:left}' +
+      '.tot{margin-top:10px;font-size:14px}.tot b{font-size:18px}ul{padding-left:18px;font-size:13px}</style></head><body>' +
+      '<h1>탄탄 주택 견적 요약</h1>' +
+      '<div class="meta">' + todayStr() + ' · 탄탄 주택 체크리스트 v2</div>' +
+      '<h2>견적 조건</h2>' +
+      '<p>' + v.area + '평 · ' + v.structName + ' · ' + v.gradeName + ' (평당 ' + fmt(Math.round(v.perPyeong / 10000)) + '만원)</p>' +
+      '<h2>금액</h2>' +
+      '<table><tr><td>건축공사비</td><td style="text-align:right">' + won(v.build) + '</td></tr>' +
+      '<tr><td>설계비</td><td style="text-align:right">' + won(v.design) + '</td></tr>' +
+      '<tr><td>감리비</td><td style="text-align:right">' + won(v.supervise) + '</td></tr>' +
+      '<tr><td>인허가·부대</td><td style="text-align:right">' + won(v.permit) + '</td></tr></table>' +
+      '<p class="tot">총 예상 사업비 <b>' + won(v.total) + '</b></p>' +
+      '<h2>공종별 상세</h2><table><tr><th>공종</th><th>비중</th><th style="text-align:right">금액</th></tr>' + detailRows + '</table>' +
+      '<h2>기성금 4단계</h2><table><tr><th>단계</th><th>비율</th><th style="text-align:right">금액</th></tr>' + payRows + '</table>' +
+      '<h2>진행 상황</h2>' +
+      '<p>주요 항목 ' + done + ' / ' + total + ' 완료 (' + Math.round(done / total * 100) + '%)</p>' +
+      '<p>세부 점검 ' + subDone + ' / ' + subTotal + ' 완료 (' + Math.round(subDone / subTotal * 100) + '%)</p>' +
+      '<p>현장 지출 ' + won(spent) + (budget > 0 ? ' / 예산 ' + won(budget) : '') + '</p>' +
+      '<h2>계약서 독소조항 체크</h2><ul>';
+    for(var c=0;c<CLAUSES.length;c++){
+      html += '<li><b>' + CLAUSES[c][0] + '</b> — ' + CLAUSES[c][1] + '</li>';
+    }
+    html += '</ul><p class="meta">금액은 2026년 시중 단가 기준 추정치이며 실제 계약 금액과 다를 수 있습니다.</p></body></html>';
+
+    try{
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '탄탄_주택_견적요약.html';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        if(a.parentNode) a.parentNode.removeChild(a);
+      }, 60000);
+      toast('견적 요약 파일을 만들었습니다');
+    }catch(e){
+      toast('이 환경에서는 파일 저장이 지원되지 않습니다');
+    }
+  }
+
+  /* ================= boot ================= */
+  buildChecklist();
+  (function syncCounts(){
+    var items = 0, subs = 0;
+    STAGES.forEach(function(st){
+      items += st.items.length;
+      st.items.forEach(function(it){ subs += (it.subItems || []).length; });
+    });
+    var li = document.getElementById('leadItems');
+    var ls = document.getElementById('leadSubs');
+    if(li) li.textContent = String(items);
+    if(ls) ls.textContent = String(subs);
+  })();
+  refreshProgress();
+  renderCalc();
+  renderExpenses();
+
+  (function bootTab(){
+    var t = null;
+    try{ t = sessionStorage.getItem('tantan_tab'); }catch(e){}
+    var valid = { check:1, cost:1, exp:1, biz:1 };
+    setTab(t && valid[t] ? t : 'check');
+  })();
+
+})();
+</script>
+</body>
+</html>
