@@ -60,6 +60,9 @@
   f.addEventListener('load', function(){
     try {
       var doc = f.contentDocument, win = f.contentWindow;
+      var st = doc.createElement('style');
+      st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{width:0;height:0;display:none}';
+      doc.head.appendChild(st);
       var tab = q.get('tab');
       if (tab) {
         var b = doc.querySelector('.nav-btn[data-tab="' + tab + '"]');
