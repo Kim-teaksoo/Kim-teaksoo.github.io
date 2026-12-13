@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2b4a6b">
+<title>개인정보처리방침 · 탄탄 주택 체크리스트</title>
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.json">
+<style>
+  :root{
+    --bg:#f2eee4; --card:#fbf8f1; --ink:#1e2a35; --ink-2:#51606c; --line:#ddd4c2;
+    --blue:#2b4a6b; --teal:#1799a0; --terra:#ae5038;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#111519; --card:#191f25; --ink:#eae5da; --ink-2:#aab2b8; --line:#2c343c; --blue:#8fb0d0; --teal:#4fd2d8; --terra:#e08a6f; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px 72px}
+  header{
+    background:var(--blue); color:#fff; padding:29px 20px 28px;
+    padding-top:calc(29px + env(safe-area-inset-top));
+  }
+  header .in{max-width:760px; margin:0 auto; display:flex; align-items:center; gap:13px}
+  header img{width:46px; height:46px; border-radius:11px; background:#fdf9f3; flex:0 0 auto}
+  header .t1{font-size:12.5px; opacity:.8; letter-spacing:.02em; margin:0 0 3px}
+  header .t2{font-size:19px; font-weight:800; margin:0; letter-spacing:-.01em}
+  main{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 20px 8px; margin:-14px auto 0; position:relative; box-shadow:0 12px 30px -22px rgba(30,42,53,.5)}
+  h2{
+    font-size:15.5px; font-weight:800; color:var(--blue); margin:30px 0 8px; letter-spacing:-.01em;
+    padding-bottom:7px; border-bottom:1px solid var(--line);
+  }
+  h2:first-of-type{margin-top:4px}
+  p{margin:9px 0; font-size:14.8px; color:var(--ink-2)}
+  p strong{color:var(--ink); font-weight:700}
+  ul{margin:9px 0; padding-left:19px}
+  li{font-size:14.8px; color:var(--ink-2); margin:5px 0}
+  a{color:var(--teal); text-decoration:none; border-bottom:1px solid rgba(23,153,160,.28); word-break:break-all}
+  .sum{
+    background:rgba(23,153,160,.09); border:1px solid rgba(23,153,160,.28);
+    border-radius:13px; padding:14px 15px; margin:16px 0 4px;
+  }
+  .sum p{margin:0; font-size:14.8px; color:var(--ink)}
+  table{width:100%; border-collapse:collapse; margin:12px 0 6px; font-size:14px}
+  th,td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--blue); font-weight:700; white-space:nowrap; width:33%}
+  td{color:var(--ink-2)}
+  .muted{font-size:13px; color:var(--ink-2); opacity:.9}
+  .meta{margin:26px 0 18px; padding-top:14px; border-top:1px solid var(--line); font-size:13.5px; color:var(--ink-2)}
+  .meta b{color:var(--ink)}
+  .home{display:inline-block; margin-top:14px; font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <img src="/logo-shield.png" alt="탄탄 로고">
+    <div>
+      <p class="t1">탄탄 주택 체크리스트</p>
+      <p class="t2">개인정보처리방침</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <div class="sum">
+    <p><strong>한 줄 요약:</strong> 탄탄 주택 체크리스트는 회원가입도, 서버도 없습니다. 체크한 공정, 현장 지출, 견적 입력값은 <strong>사용자의 기기(브라우저 저장소)에만</strong> 저장되고 어디로도 전송·수집되지 않습니다.</p>
+  </div>
+
+  <h2>1. 적용 대상</h2>
+  <p>이 방침은 <strong>탄탄 주택 체크리스트</strong>(이하 "앱")에 적용됩니다. 앱은 주택 건축주가 4단계 41개 공정·233개 세부 점검 항목을 직접 확인하고, 건축비 계산기와 현장 지출 장부를 함께 쓸 수 있도록 만든 체크리스트 도구입니다. 앱은 <a href="https://kim-teaksoo.github.io/" target="_blank" rel="noopener">https://kim-teaksoo.github.io/</a> 에서 제공됩니다.</p>
+
+  <h2>2. 수집하지 않는 정보</h2>
+  <p>앱은 다음 정보를 <strong>수집하지 않습니다.</strong></p>
+  <ul>
+    <li>이름, 연락처, 이메일 주소, 주민등록번호 등 개인 식별 정보 (회원가입 절차가 없습니다)</li>
+    <li>위치 정보, 연락처, 사진·파일 등 기기 권한이 필요한 정보 (앱이 요청하지 않습니다)</li>
+    <li>건축 현장 주소, 공사 금액, 견적 내용 등 앱에 입력한 값</li>
+    <li>광고 식별자, 이용 기록, 접속 로그를 별도 서버로 보내는 행위</li>
+  </ul>
+
+  <h2>3. 입력한 정보가 저장되는 곳</h2>
+  <p>사용자가 앱에서 체크한 항목, 메모, 현장 지출 내역, 건축비 계산기 설정은 <strong>사용자 기기 안의 브라우저 저장소(localStorage)</strong>에만 저장됩니다. 개발자나 제3자의 서버로 전송되거나 보관되지 않으며, 제3자에게 제공·판매하지 않습니다.</p>
+  <ul>
+    <li>저장된 값은 앱 화면의 '초기화' 기능 또는 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다.</li>
+    <li>앱을 삭제하거나 브라우저 저장 데이터를 지우면 입력한 내용도 함께 삭제되며, 개발자는 이를 복구할 수 없습니다.</li>
+    <li>같은 기기·같은 브라우저에서만 이어서 볼 수 있고, 다른 기기와 자동으로 동기화되지 않습니다.</li>
+  </ul>
+
+  <h2>4. 광고와 결제</h2>
+  <p>앱의 건축비 계산기에는 <strong>보상형 광고와 Pi 결제를 흉내 낸 시연(데모) 화면</strong>이 들어 있습니다. 이 화면은 실제 광고를 불러오지 않고, 실제 금액이 청구되지도 않습니다. 결제 정보를 입력받지 않으며 어떤 결제 정보도 저장·전송하지 않습니다. 향후 실제 광고·결제가 연동될 경우 이 방침을 먼저 갱신하고 앱 화면에서 안내합니다.</p>
+
+  <h2>5. 외부 링크</h2>
+  <p>앱에는 정부24, 국토교통부, 한국에너지공단 등 공공기관 안내 페이지로 이동하는 링크가 있습니다. 링크를 누르면 기기의 기본 브라우저 또는 해당 앱에서 페이지가 열리며, 그 이후의 정보 처리는 각 사이트의 개인정보처리방침을 따릅니다. 앱은 그 사이트에 사용자의 정보를 넘기지 않습니다.</p>
+
+  <h2>6. 오프라인 저장(서비스 워커)</h2>
+  <p>앱은 전파가 약한 공사 현장에서도 열리도록 화면·아이콘 같은 앱 파일을 기기 캐시에 저장합니다. 캐시에는 앱 파일만 들어가며 개인정보는 포함되지 않습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <p>입력한 모든 내용은 사용자 기기 안에 있으므로, 사용자가 직접 열람·수정·삭제할 수 있습니다. 개발자는 사용자의 입력 내용을 보유하지 않으므로 별도로 열람하거나 삭제해 줄 수 있는 데이터가 없습니다.</p>
+
+  <h2>8. 아동의 개인정보</h2>
+  <p>앱은 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하는 기능이 없습니다.</p>
+
+  <h2>9. 방침의 변경</h2>
+  <p>앱 기능이 바뀌어 정보 처리 방식에 변화가 생기면 이 페이지를 갱신하고 시행일과 변경 내용을 표시합니다. 중요한 변경은 앱 화면에서도 안내합니다.</p>
+
+  <h2>10. 문의</h2>
+  <table>
+    <tr><th>앱 이름</th><td>탄탄 주택 체크리스트</td></tr>
+    <tr><th>운영자</th><td>김택수</td></tr>
+    <tr><th>문의 이메일</th><td><a href="mailto:blank21c@naver.com">blank21c@naver.com</a></td></tr>
+    <tr><th>앱 주소</th><td><a href="https://kim-teaksoo.github.io/" target="_blank" rel="noopener">https://kim-teaksoo.github.io/</a></td></tr>
+  </table>
+
+  <div class="meta">
+    <b>시행일:</b> 2026년 12월 13일 · <b>최종 개정일:</b> 2026년 12월 13일<br>
+    <span class="muted">이 방침은 2026년 12월 13일부터 적용됩니다.</span><br>
+    <a class="home" href="/">← 탄탄 주택 체크리스트로 돌아가기</a>
+  </div>
+</main>
+</div>
+</body>
+</html>
