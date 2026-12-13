@@ -70,6 +70,7 @@
       }
       var y = parseInt(q.get('y') || '0', 10);
       if (y) win.scrollTo(0, y);
+      if (q.get('quiet') === '1') { f.setAttribute('inert', ''); }
     } catch (e) {}
   });
 
