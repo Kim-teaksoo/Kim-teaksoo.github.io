@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.kim_teaksoo.twa",
+        "sha256_cert_fingerprints": ["41:C4:95:EA:4D:4E:99:DD:57:AA:D2:61:0B:2F:FC:84:74:23:54:80:65:46:31:FF:F0:62:C1:F5:54:AC:0F:B7"]
+      }
+    }]
