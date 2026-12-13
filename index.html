@@ -1713,6 +1713,17 @@ body.locked{overflow:hidden}
     return null;
   }
 
+  function syncCalcSegs(){
+    var sBtns = document.querySelectorAll('#structSeg .seg-btn');
+    for(var i=0;i<sBtns.length;i++){
+      sBtns[i].setAttribute('aria-pressed', sBtns[i].getAttribute('data-key') === calc.struct ? 'true' : 'false');
+    }
+    var gBtns = document.querySelectorAll('#gradeSeg .seg-btn');
+    for(var j=0;j<gBtns.length;j++){
+      gBtns[j].setAttribute('aria-pressed', gBtns[j].getAttribute('data-key') === calc.grade ? 'true' : 'false');
+    }
+  }
+
   var PAY_STAGES = [
     { name:'계약금', pct:15, cls:'s1' },
     { name:'기초 완료', pct:25, cls:'s2' },
@@ -1758,6 +1769,7 @@ body.locked{overflow:hidden}
 
   function renderCalc(){
     var v = calcValues();
+    syncCalcSegs();
     var areaEl = document.getElementById('area');
     if(areaEl.value !== String(calc.area)) areaEl.value = String(calc.area);
     document.getElementById('areaOut').textContent = calc.area + '평';
