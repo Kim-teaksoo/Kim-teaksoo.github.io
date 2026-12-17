@@ -15,15 +15,29 @@
   --font-sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 
-  --bg:#f2eee4;
-  --bg-2:#fbf8f1;
-  --bg-3:#efe9db;
-  --bg-blur:rgba(242,238,228,.86);
-  --ink:#1e2a35;
-  --ink-2:#51606c;
-  --ink-3:#8b9187;
-  --line:#ddd4c2;
-  --line-2:#c8bda7;
+  --bg:#e7eef5;
+  --bg-2:#fdfeff;
+  --bg-3:#d8e3ec;
+  --bg-blur:rgba(231,238,245,.9);
+  --bg-glow:rgba(255,255,255,.92);
+  --stage-top:#f2f9fd;
+  --ink:#111a22;
+  --ink-2:#3d4d5a;
+  --ink-3:#66747e;
+  --line:#c9d7e2;
+  --line-2:#a8b8c5;
+  /* 큰 제목 — 딥 틸/블루 바탕 + 형광펜 밑줄 */
+  --ttl-bg-a:#cde7f1;
+  --ttl-bg-b:#e8f5fa;
+  --ttl-ink:#08303f;
+  --ttl-hl:rgba(26,158,188,.34);
+  --ttl-bar:#0a6b85;
+  /* 작은 제목 — 앰버/골드 바탕 + 컬러 밑줄 */
+  --stl-bg-a:#fbe6c2;
+  --stl-bg-b:#fdf4e2;
+  --stl-ink:#6a3c04;
+  --stl-hl:rgba(242,172,48,.5);
+  --stl-bar:#c07c14;
   --terra:#ae5038;
   --terra-deep:#8c3d29;
   --terra-soft:#f3e1d7;
@@ -33,8 +47,8 @@
   --ok-soft:#e0ece2;
   --warn:#a2661c;
   --warn-soft:#f7ead4;
-  --grid:rgba(43,74,107,.07);
-  --shadow:0 1px 2px rgba(30,42,53,.05),0 10px 26px -14px rgba(30,42,53,.28);
+  --grid:rgba(24,62,92,.055);
+  --shadow:0 1px 2px rgba(17,26,34,.06),0 10px 26px -14px rgba(17,26,34,.3);
   --r:16px;
 }
 @media (prefers-color-scheme: dark){
@@ -43,11 +57,23 @@
     --bg-2:#191f25;
     --bg-3:#1f262d;
     --bg-blur:rgba(17,21,25,.86);
+    --bg-glow:rgba(46,84,106,.22);
+    --stage-top:#17222b;
     --ink:#eae5da;
     --ink-2:#aab2b8;
-    --ink-3:#78828a;
+    --ink-3:#83909a;
     --line:#29323a;
     --line-2:#3a454f;
+    --ttl-bg-a:#0d3844;
+    --ttl-bg-b:#11414f;
+    --ttl-ink:#dcf4f9;
+    --ttl-hl:rgba(56,189,199,.3);
+    --ttl-bar:#3fbfcd;
+    --stl-bg-a:#3a2b10;
+    --stl-bg-b:#44331a;
+    --stl-ink:#ffe4b0;
+    --stl-hl:rgba(232,170,58,.26);
+    --stl-bar:#d9a13c;
     --terra:#d87357;
     --terra-deep:#e58a70;
     --terra-soft:#34221c;
@@ -66,11 +92,23 @@
   --bg-2:#191f25;
   --bg-3:#1f262d;
   --bg-blur:rgba(17,21,25,.86);
+  --bg-glow:rgba(46,84,106,.22);
+  --stage-top:#17222b;
   --ink:#eae5da;
   --ink-2:#aab2b8;
-  --ink-3:#78828a;
+  --ink-3:#83909a;
   --line:#29323a;
   --line-2:#3a454f;
+  --ttl-bg-a:#0d3844;
+  --ttl-bg-b:#11414f;
+  --ttl-ink:#dcf4f9;
+  --ttl-hl:rgba(56,189,199,.3);
+  --ttl-bar:#3fbfcd;
+  --stl-bg-a:#3a2b10;
+  --stl-bg-b:#44331a;
+  --stl-ink:#ffe4b0;
+  --stl-hl:rgba(232,170,58,.26);
+  --stl-bar:#d9a13c;
   --terra:#d87357;
   --terra-deep:#e58a70;
   --terra-soft:#34221c;
@@ -105,12 +143,11 @@ body::before{
   z-index:0;
   pointer-events:none;
   background-image:
-    linear-gradient(var(--grid) 1px,transparent 1px),
-    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    radial-gradient(880px 480px at 50% -6%,var(--bg-glow) 0%,rgba(255,255,255,0) 74%),
     linear-gradient(var(--grid) 1px,transparent 1px),
     linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:26px 26px,26px 26px,130px 130px,130px 130px;
-  opacity:.75;
+  background-size:100% 100%,28px 28px,28px 28px;
+  opacity:1;
 }
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
@@ -591,6 +628,85 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.locked{overflow:hidden}
+
+/* ==========================================================
+   제목 시인성 (v3 restyle)
+   · 큰 제목(페이지·단계) = 딥 틸/블루 바탕 + 청록 형광펜 밑줄
+   · 작은 제목(카드·세부 점검 그룹) = 앰버/골드 바탕 + 골드 밑줄
+   · 줄바꿈되어도 줄마다 밑줄이 이어지도록 box-decoration-break:clone
+   ========================================================== */
+.sec-head h1,
+.stage-h h2{
+  display:inline;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  color:var(--ttl-ink);
+  font-weight:800;
+  line-height:1.6;
+  padding:3px 12px 5px;
+  border-radius:8px;
+  background:
+    linear-gradient(180deg,transparent 0 calc(100% - 3px),var(--ttl-bar) calc(100% - 3px) 100%),
+    linear-gradient(180deg,transparent 0 72%,var(--ttl-hl) 72% 100%),
+    linear-gradient(180deg,var(--ttl-bg-b) 0%,var(--ttl-bg-a) 100%);
+}
+
+/* 간격은 요소 대신 주변 블록에서 잡는다(inline 제목은 margin이 먹지 않음) */
+.sec-head .eyebrow{margin-bottom:10px}
+.sec-head .lead{margin-top:11px}
+.stage-top{margin-bottom:7px}
+.stage-h h2 + .stage-sub{margin-top:9px}
+.stage-h{background:linear-gradient(180deg,var(--stage-top) 0%,var(--bg-2) 94%)}
+.stage-no{color:var(--ttl-bar);font-weight:600;opacity:1}
+
+/* 작은 제목 1 — 카드·시트 제목 */
+.card h3,
+.lock-box h3,
+.done-wrap h3{
+  display:inline;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  color:var(--stl-ink);
+  font-weight:700;
+  line-height:1.6;
+  padding:2px 10px 4px;
+  border-radius:7px;
+  background:
+    linear-gradient(180deg,transparent 0 calc(100% - 2.5px),var(--stl-bar) calc(100% - 2.5px) 100%),
+    linear-gradient(180deg,transparent 0 72%,var(--stl-hl) 72% 100%),
+    linear-gradient(180deg,var(--stl-bg-b) 0%,var(--stl-bg-a) 100%);
+}
+.prem-head h3{display:inline-block;max-width:100%}
+.lock-ico{display:block}
+.lock-box h3,.done-wrap h3{margin-bottom:6px}
+.lock-box p{margin-top:6px}
+
+/* 작은 제목 2 — 항목 안 '세부 점검' 그룹 헤더 */
+.m-sub-h span{
+  color:var(--stl-ink);
+  font-weight:700;
+  padding:1px 7px 3px;
+  border-radius:5px;
+  background:
+    linear-gradient(180deg,transparent 0 calc(100% - 2.5px),var(--stl-bar) calc(100% - 2.5px) 100%),
+    linear-gradient(180deg,transparent 0 72%,var(--stl-hl) 72% 100%),
+    linear-gradient(180deg,var(--stl-bg-b) 0%,var(--stl-bg-a) 100%);
+}
+
+/* 작은 제목 3 — '집짓고 시공 매뉴얼' 그룹 라벨 */
+.m-head{
+  align-self:flex-start;
+  color:var(--stl-ink);
+  font-weight:700;
+  padding:1px 7px 2px;
+  border-radius:5px;
+  border-bottom:2px solid var(--stl-bar);
+  background:linear-gradient(180deg,var(--stl-bg-b) 0%,var(--stl-bg-a) 100%);
+}
+
+/* 카드·단계 바탕을 새 바탕 위에서 또렷하게 */
+.stage{border-color:var(--line-2)}
+.card{border-color:var(--line)}
 </style>
 </head>
 <body>
