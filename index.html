@@ -9,6 +9,15 @@
 <meta name="theme-color" content="#2b4a6b">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
+<script>
+/* Netlify 무료 플랜은 우하단에 'Powered by Netlify' 배지(188×64)를 붙인다.
+   첫 그리기 전에 배지가 있는 호스트를 표시해 두어 하단 탭바가 배지에 가리지 않게 한다.
+   (배지가 실제로 붙는지와 실제 높이는 아래 스크립트가 #nl-badge-frame을 보고 맞춘다.) */
+(function(){
+  var h = location.hostname;
+  if (/(^|\.)(netlify\.app|netlify\.com|pinet\.com)$/i.test(h)) document.documentElement.classList.add('nl-badge-on');
+})();
+</script>
 <style>
 /* ---------- tokens ---------- */
 :root{
@@ -596,6 +605,21 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
   .nav-in{max-width:none}
   body{padding-bottom:120px}
   .big{font-size:34px}
+}
+/* ---------- Netlify 무료 배지(우하단 188×64) 회피 ----------
+   넓은 화면에서는 가운데 정렬된 탭바가 배지와 겹치지 않으므로, 배지와 겹치는 좁은 화면에서만
+   탭바를 배지 높이만큼 위로 띄운 둥근 바로 바꾼다. GitHub Pages처럼 배지가 없는 곳에는 적용되지 않는다. */
+:root{--nl-badge-h:64px}
+.nl-badge-on .sheet{padding-bottom:calc(18px + var(--nl-badge-h) + env(safe-area-inset-bottom))}
+.nl-badge-on .zoom-foot{padding-bottom:calc(8px + var(--nl-badge-h) + env(safe-area-inset-bottom))}
+@media (max-width:859.98px){
+  .nl-badge-on .nav{
+    left:10px;right:10px;bottom:calc(var(--nl-badge-h) + 10px);
+    border:1px solid var(--line);border-radius:18px;
+    padding:5px 6px;box-shadow:var(--shadow);
+  }
+  .nl-badge-on body{padding-bottom:calc(112px + var(--nl-badge-h) + env(safe-area-inset-bottom))}
+  .nl-badge-on .toast{bottom:calc(114px + var(--nl-badge-h) + env(safe-area-inset-bottom))}
 }
 
 /* ---------- 컬러 입체 도해 ---------- */
@@ -2802,6 +2826,34 @@ body.locked{overflow:hidden}
 </script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+<script>
+/* Netlify 배지(#nl-badge-frame)를 실제로 확인해 탭바를 띄울 높이(--nl-badge-h)를 맞춘다.
+   배지가 뜨지 않거나(광고 차단 등) 방문자가 닫아서 사라지면 원래 하단 위치로 돌아간다. */
+(function(){
+  var root = document.documentElement;
+  var hostNetlify = /(^|\.)(netlify\.app|netlify\.com|pinet\.com)$/i.test(location.hostname);
+  var seen = false;
+  function sync(){
+    var f = document.getElementById('nl-badge-frame');
+    if (f) {
+      var r = f.getBoundingClientRect();
+      var h = Math.round(window.innerHeight - r.top);
+      if (h > 0 && h < 200 && r.width > 0) {
+        seen = true;
+        root.style.setProperty('--nl-badge-h', h + 'px');
+        root.classList.add('nl-badge-on');
+      }
+      return;
+    }
+    root.style.removeProperty('--nl-badge-h');
+    if (!hostNetlify || seen) root.classList.remove('nl-badge-on');
+  }
+  sync();
+  try { new MutationObserver(sync).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['style']}); } catch(e){}
+  window.addEventListener('resize', sync);
+  window.addEventListener('load', function(){ sync(); setTimeout(sync, 1200); });
+})();
 </script>
 </body>
 </html>
