@@ -1812,6 +1812,9 @@ body.locked{overflow:hidden}
   var zoomBody = document.getElementById('zoomBody');
   var zoomTitle = document.getElementById('zoomTitle');
   var zoomLast = null;
+  function centerZoom(){
+    zoomBody.scrollLeft = Math.max(0, Math.round((zoomBody.scrollWidth - zoomBody.clientWidth) / 2));
+  }
   function openZoom(id, title, frame){
     var meta = ILLS[id];
     if(!meta) return;
@@ -1824,9 +1827,11 @@ body.locked{overflow:hidden}
     document.body.classList.add('locked');
     zoomBody.scrollTop = 0;
     zoomBody.scrollLeft = 0;
-    requestAnimationFrame(function(){
-      zoomBody.scrollLeft = Math.max(0, Math.round((zoomBody.scrollWidth - zoomBody.clientWidth) / 2));
-    });
+    var zImg = zoomBody.querySelector('.zoom-img');
+    if(zImg){
+      zImg.addEventListener('load', function(){ if(!zoomEl.hidden) centerZoom(); });
+    }
+    requestAnimationFrame(centerZoom);
     document.getElementById('zoomClose').focus({preventScroll:true});
   }
   function closeZoom(){
