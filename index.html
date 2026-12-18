@@ -576,6 +576,33 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
   .big{font-size:34px}
 }
 
+/* ---------- 컬러 입체 도해 ---------- */
+.ill-block{display:flex;flex-direction:column;gap:8px}
+.ill-head{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--blue);padding-top:2px}
+.ill-frame{margin:0;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:5px 5px 0;position:relative;cursor:zoom-in;
+  overflow:hidden;box-shadow:0 1px 2px rgba(17,26,34,.06),0 16px 30px -24px rgba(17,26,34,.55);-webkit-tap-highlight-color:transparent}
+.ill-frame:active{transform:scale(.995)}
+.ill-frame:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ill-frame picture{display:block;border-radius:10px 10px 0 0;overflow:hidden;background:#fff}
+.ill-img{display:block;width:100%;height:auto;background:#fff}
+.ill-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 7px 7px;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.05em;color:#5b6b77;background:#fff}
+.ill-cap span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ill-hint{flex:none;color:#a9601f;font-weight:700}
+/* 크게 보기 (확대 뷰어) */
+.zoom{position:fixed;inset:0;z-index:80;background:#fff;color:#16283a;display:flex;flex-direction:column}
+.zoom[hidden]{display:none}
+.zoom-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 14px;
+  border-bottom:1px solid #d5e0e8;background:#fff}
+.zoom-top b{flex:1;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zoom-close{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #c3d1dc;background:#f3f7fa;color:#16283a;font-size:17px;line-height:1;display:grid;place-items:center}
+.zoom-close:active{background:#e4edf4}
+.zoom-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff}
+.zoom-img{display:block;width:240%;max-width:none;height:auto}
+@media (min-width:820px){.zoom-img{width:min(1200px,110vw)}}
+.zoom-foot{flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #d5e0e8;background:#fff;
+  font-size:10.5px;letter-spacing:.02em;color:#5b6b77;text-align:center}
+
 /* ---------- sheet ---------- */
 .scrim{
   position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
@@ -1015,6 +1042,15 @@ body.locked{overflow:hidden}
     </div>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="입체 도해 크게 보기">
+  <div class="zoom-top">
+    <b id="zoomTitle"></b>
+    <button class="zoom-close" id="zoomClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="zoom-body" id="zoomBody"></div>
+  <div class="zoom-foot">두 손가락으로 더 확대 · 끌어서 이동 · ✕ 닫기</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1598,6 +1634,46 @@ body.locked{overflow:hidden}
     ]
   };
 
+  /* ================= 컬러 입체 도해 ================= */
+  /* 집짓고 · 유캔두잇(apps/you-can-do-it/img)의 컬러 입체 시공 일러스트 17종.
+     항목 내용에 정확히 맞는 그림만 '단계.항목번호'로 연결한다. */
+  var ILLS = {
+    'permit':        { cap:'배치 · 건축허가와 대지 계획',        h:900 },
+    'site-schedule': { cap:'공정표 · 착공부터 준공까지',          h:838 },
+    'foundation-rc': { cap:'단면 · 철근 기초와 피복두께',          h:796 },
+    'sill-anchor':   { cap:'단면 · 토대·앵커·방습패드',           h:901 },
+    'floor-frame':   { cap:'단면 · 토대·장선·단열·통기',          h:837 },
+    'subfloor':      { cap:'평면 · 밑바닥 합판과 이음 틈',        h:751 },
+    'wall-stud':     { cap:'입면 · 406 간격 샛기둥과 개구부',     h:900 },
+    'wall-raise':    { cap:'평면 모서리 + 눕힌 벽의 직각',        h:901 },
+    'rafter-cut':    { cap:'단면 · 서까래와 지붕틀',              h:794 },
+    'roof-rafter':   { cap:'단면 · 지붕층 구성과 통기·방수',      h:811 },
+    'window-set':    { cap:'단면 · 창틀과 3단 방수·기밀',         h:901 },
+    'elec-plumb':    { cap:'배치도 · 전기 배선과 급수·급탕 배관',  h:900 },
+    'finish-gypsum': { cap:'상세 · 석고보드 이음과 나사',         h:900 },
+    'waterproof':    { cap:'단면 · 방수층과 담수시험 48시간',      h:900 },
+    'deck-footing':  { cap:'단면 · 주춧돌과 앙카',                h:892 },
+    'deck-frame':    { cap:'평면 · 멍에·장선 400 간격과 직각',    h:812 },
+    'deck-board':    { cap:'상세 · 데크 상판 5mm 유격과 나사',     h:786 }
+  };
+  var ILL_MAP = {
+    '1.7':  ['permit'],
+    '1.8':  ['site-schedule'],
+    '2.3':  ['foundation-rc'],
+    '2.4':  ['foundation-rc'],
+    '2.5':  ['foundation-rc'],
+    '2.7':  ['sill-anchor', 'floor-frame', 'subfloor'],
+    '2.8':  ['wall-stud', 'wall-raise', 'rafter-cut'],
+    '3.2':  ['waterproof'],
+    '3.3':  ['roof-rafter'],
+    '3.4':  ['window-set'],
+    '3.6':  ['elec-plumb'],
+    '3.7':  ['elec-plumb'],
+    '3.9':  ['finish-gypsum'],
+    '3.10': ['finish-gypsum'],
+    '4.8':  ['deck-footing', 'deck-frame', 'deck-board']
+  };
+
   var checked = {};
   var subChecked = {};
   STAGES.forEach(function(st){
@@ -1665,6 +1741,25 @@ body.locked{overflow:hidden}
             '</div>';
         }
 
+        var illIds = ILL_MAP[st.id + '.' + (idx + 1)] || [];
+        var illHTML = '';
+        if(illIds.length){
+          var figs = '';
+          var zTitle = st.id + '.' + (idx + 1) + ' ' + it.t;
+          illIds.forEach(function(id){
+            var meta = ILLS[id];
+            if(!meta) return;
+            figs +=
+              '<figure class="ill-frame" role="button" tabindex="0" data-ill="' + id + '" data-title="' + esc(zTitle) + '" aria-label="' + esc(it.t) + ' 입체 도해 크게 보기">' +
+                '<picture><source type="image/webp" srcset="img/' + id + '.webp"><img class="ill-img" src="img/' + id + '.jpg" alt="' + esc(it.t) + ' 컬러 입체 시공 도해" width="1200" height="' + meta.h + '" loading="lazy" decoding="async"></picture>' +
+                '<figcaption class="ill-cap"><span>' + esc(meta.cap) + '</span><span class="ill-hint">⤢ 눌러서 크게</span></figcaption>' +
+              '</figure>';
+          });
+          if(figs){
+            illHTML = '<div class="ill-block"><div class="ill-head">컬러 입체 도해' + (illIds.length > 1 ? ' · ' + illIds.length + '장' : '') + '</div>' + figs + '</div>';
+          }
+        }
+
         row.innerHTML =
           '<div class="item-row">' +
             '<button class="chk" type="button" role="checkbox" aria-checked="' + (checked[it.key] ? 'true' : 'false') + '" aria-label="' + esc(it.t) + ' 완료 표시"></button>' +
@@ -1679,6 +1774,7 @@ body.locked{overflow:hidden}
           '</div>' +
           '<div class="manual"><div class="manual-in"><div class="manual-pad">' +
             '<div class="m-head">집짓고 시공 매뉴얼</div>' +
+            illHTML +
             '<div class="m-row tip"><span class="m-lbl">TIP</span><p>' + esc(it.tip) + '</p></div>' +
             '<div class="m-row warn"><span class="m-lbl">주의</span><p>' + esc(it.warn) + '</p></div>' +
             subHTML +
@@ -1710,6 +1806,50 @@ body.locked{overflow:hidden}
       wrap.appendChild(sec);
     });
   }
+
+  /* ================= 입체 도해 크게 보기 ================= */
+  var zoomEl = document.getElementById('zoom');
+  var zoomBody = document.getElementById('zoomBody');
+  var zoomTitle = document.getElementById('zoomTitle');
+  var zoomLast = null;
+  function openZoom(id, title, frame){
+    var meta = ILLS[id];
+    if(!meta) return;
+    zoomLast = frame || document.activeElement;
+    zoomTitle.textContent = title || '컬러 입체 도해';
+    zoomBody.innerHTML =
+      '<picture><source type="image/webp" srcset="img/' + id + '.webp">' +
+      '<img class="zoom-img" src="img/' + id + '.jpg" alt="' + esc(title || meta.cap) + ' 입체 시공 도해 확대"></picture>';
+    zoomEl.hidden = false;
+    document.body.classList.add('locked');
+    zoomBody.scrollTop = 0;
+    zoomBody.scrollLeft = 0;
+    requestAnimationFrame(function(){
+      zoomBody.scrollLeft = Math.max(0, Math.round((zoomBody.scrollWidth - zoomBody.clientWidth) / 2));
+    });
+    document.getElementById('zoomClose').focus({preventScroll:true});
+  }
+  function closeZoom(){
+    if(zoomEl.hidden) return;
+    zoomEl.hidden = true;
+    zoomBody.innerHTML = '';
+    document.body.classList.remove('locked');
+    if(zoomLast && zoomLast.focus) zoomLast.focus({preventScroll:true});
+    zoomLast = null;
+  }
+  document.getElementById('zoomClose').addEventListener('click', closeZoom);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !zoomEl.hidden) closeZoom();
+  });
+  document.getElementById('clWrap').addEventListener('click', function(e){
+    var f = e.target.closest ? e.target.closest('.ill-frame') : null;
+    if(f) openZoom(f.getAttribute('data-ill'), f.getAttribute('data-title'), f);
+  });
+  document.getElementById('clWrap').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var f = e.target.closest ? e.target.closest('.ill-frame') : null;
+    if(f){ e.preventDefault(); openZoom(f.getAttribute('data-ill'), f.getAttribute('data-title'), f); }
+  });
 
   function toggleItem(it, row){
     var v = !checked[it.key];
