@@ -1096,7 +1096,7 @@ body.locked{overflow:hidden}
           <tbody>
             <tr><td>견적 문의 리드 수수료</td><td>건당 5~15만원</td><td>30건 → 300만원</td></tr>
             <tr><td>자재·검사 제휴</td><td>구매액 3~8%</td><td>200만원</td></tr>
-            <tr><td>광고·프리미엄</td><td>10 π / 보상형 광고</td><td>120만원</td></tr>
+            <tr><td>광고·프리미엄</td><td>0.01 π / 보상형 광고</td><td>120만원</td></tr>
           </tbody>
         </table>
         <p class="tiny" style="margin-top:8px">방문 1,000명·견적 전환 3%를 가정한 시나리오입니다. 실제 수익은 협의 조건에 따라 달라집니다.</p>
@@ -2360,7 +2360,7 @@ body.locked{overflow:hidden}
         '<p>공종별 상세 내역(7개)과 계약서에서 반드시 빼야 할 조항 8개, 그리고 지금 조건 그대로의 견적 요약 파일.</p>' +
         '<div class="unlock-btns">' +
           '<button class="btn primary" type="button" data-act="ad">보상형 광고 시청 (데모)</button>' +
-          '<button class="btn ghost" type="button" data-act="pay">10 π 결제 (데모)</button>' +
+          '<button class="btn ghost" type="button" data-act="pay">0.01 π 결제 (데모)</button>' +
         '</div>' +
         '<p class="tiny" style="margin-top:10px">Pi App Studio에서는 Pi Ad Network 보상형 광고 또는 Pi 결제로 연결됩니다.</p>' +
       '</div>';
@@ -2737,17 +2737,17 @@ body.locked{overflow:hidden}
 
   function openPay(){
     var v = calcValues();
-    openSheet('10 π 결제 (데모)', '' +
-      '<div class="pi">10 π</div>' +
+    openSheet('0.01 π 결제 (데모)', '' +
+      '<div class="pi">0.01 π</div>' +
       '<p>Pi Browser 결제 시뮬레이션입니다. 실제로 π가 차감되지 않습니다.</p>' +
       '<div class="pay-card">' +
         '<div><span>상품</span><b>상세 견적서 &amp; 독소조항 체크표</b></div>' +
         '<div><span>대상 견적</span><b>' + v.area + '평 · ' + v.structName + '</b></div>' +
-        '<div><span>결제 금액</span><b>10 π</b></div>' +
+        '<div><span>결제 금액</span><b>0.01 π</b></div>' +
       '</div>' +
       '<div class="row">' +
         '<button class="btn ghost" type="button" data-act="close">취소</button>' +
-        '<button class="btn primary" type="button" data-act="paid">10 π 결제 (데모)</button>' +
+        '<button class="btn primary" type="button" data-act="paid">0.01 π 결제 (데모)</button>' +
       '</div>');
   }
 
@@ -2756,7 +2756,7 @@ body.locked{overflow:hidden}
     openSheet('결제 완료 (데모)', '' +
       '<div class="done-wrap">' +
         '<div class="done-mark">π</div>' +
-        '<h3>10 π 결제가 완료되었습니다</h3>' +
+        '<h3>0.01 π 결제가 완료되었습니다</h3>' +
         '<p>데모 결제입니다. 실제 차감은 없었습니다.</p>' +
         '<button class="btn primary" type="button" data-act="close">확인</button>' +
       '</div>');
