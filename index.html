@@ -634,6 +634,14 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .ill-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;padding:6px 7px 7px;
   font-family:var(--font-mono);font-size:9.5px;letter-spacing:.05em;color:#5b6b77;background:#fff}
 .ill-cap span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ill-parts{display:flex;flex-direction:column;gap:5px;padding:0 7px 8px;background:#fff}
+.ill-part{display:flex;align-items:flex-start;gap:6px;padding:5px 7px;border-radius:8px;background:#f3f7fa;border:1px solid #dbe5ec}
+.ill-part:nth-child(2){background:#fdf6ec;border-color:#efd9b8}
+.ill-part b{flex:none;font-family:var(--font-sans);font-size:10.5px;font-weight:800;line-height:1.55;color:#fff;background:var(--blue);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ill-part:nth-child(2) b{background:var(--warn)}
+.ill-part p{margin:0;font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.ill-part .ill-w{white-space:nowrap}
+.ill-part .dot{color:var(--line-2)}
 .ill-hint{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 10px;border-radius:9px;
   background:#fff1d9;border:1px solid #e2b774;color:#7a3c08;font-family:var(--font-sans);font-size:12.5px;font-weight:800;
   letter-spacing:-.01em;line-height:1.35;text-align:center;word-break:keep-all}
@@ -1810,7 +1818,11 @@ body.locked{overflow:hidden}
   var ILLS = {
     'permit':        { cap:'배치 · 건축허가와 대지 계획',        h:900 },
     'site-schedule': { cap:'공정표 · 착공부터 준공까지',          h:838 },
-    'foundation-rc': { cap:'단면 · 철근 기초와 피복두께',          h:796 },
+    'foundation-rc': { cap:'단면 · 외벽 줄기초와 내부 독립기초·보',  h:675,
+      parts:[
+        { t:'왼쪽 · 외벽 줄기초', items:['기초판','보강철근','기초벽','J형 앵커볼트','방부토대','바닥 장선','외벽 스터드'] },
+        { t:'오른쪽 · 독립기초·보', items:['독립기초','주춧돌(피어)','기둥(포스트)','보(거더)','바닥 장선'] }
+      ] },
     'sill-anchor':   { cap:'단면 · 토대·앵커·방습패드',           h:901 },
     'floor-frame':   { cap:'단면 · 토대·장선·단열·통기',          h:837 },
     'subfloor':      { cap:'평면 · 밑바닥 합판과 이음 틈',        h:751 },
@@ -1919,10 +1931,21 @@ body.locked{overflow:hidden}
           illIds.forEach(function(id){
             var meta = ILLS[id];
             if(!meta) return;
+            var partsHTML = '';
+            if(meta.parts && meta.parts.length){
+              partsHTML = '<div class="ill-parts">' + meta.parts.map(function(pt){
+                return '<div class="ill-part"><b>' + esc(pt.t) + '</b><p>' +
+                  pt.items.map(function(w, wi){
+                    return '<span class="ill-w">' + esc(w) + (wi < pt.items.length - 1 ? '<span class="dot" aria-hidden="true"> · </span>' : '') + '</span>';
+                  }).join(' ') +
+                  '</p></div>';
+              }).join('') + '</div>';
+            }
             figs +=
               '<figure class="ill-frame" role="button" tabindex="0" data-ill="' + id + '" data-title="' + esc(zTitle) + '" aria-label="' + esc(it.t) + ' 입체 도해 크게 보기">' +
                 '<picture><source type="image/webp" srcset="img/' + id + '.webp"><img class="ill-img" src="img/' + id + '.jpg" alt="' + esc(it.t) + ' 컬러 입체 시공 도해" width="1200" height="' + meta.h + '" loading="lazy" decoding="async"></picture>' +
                 '<figcaption class="ill-cap"><span>' + esc(meta.cap) + '</span><span class="ill-hint">🔍 그림을 누르면 크게 확대해서 볼 수 있어요</span></figcaption>' +
+                partsHTML +
               '</figure>';
           });
           if(figs){
