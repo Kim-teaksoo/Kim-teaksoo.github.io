@@ -1,6 +1,6 @@
 /* 탄탄 주택 체크리스트 — service worker
    셸을 캐시해 오프라인에서도 열리고, fetch는 Network-first라 온라인일 때 항상 최신 화면을 보여준다. */
-const CACHE = 'tantan-shell-v10';
+const CACHE = 'tantan-shell-v11';
 const SHELL = [
   '/',
   '/index.html',
@@ -10,6 +10,8 @@ const SHELL = [
   '/mascot-beaver.png',
   '/icon-192.png',
   '/icon-512.png',
+  '/img/process-overview.jpg',
+  '/img/process-overview.webp',
   '/privacy.html'
 ];
 

@@ -877,6 +877,95 @@ body.locked{overflow:hidden}
 }
 .q-lbl .q-emo{font-size:12px;line-height:1}
 .q-box p{font-size:13px;font-weight:600;line-height:1.58;letter-spacing:-.01em;color:var(--q-ink);word-break:keep-all}
+
+/* ---------- 🗺️ 전체 공정 순서 한눈에 ---------- */
+.flow{margin:12px 0 0;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg-2);box-shadow:var(--shadow);overflow:hidden}
+.flow-h{display:flex;align-items:center;gap:10px;padding:11px 13px 9px}
+.flow-ico{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--blue-soft);border:1px solid var(--blue)}
+.flow-h-txt{flex:1;min-width:0}
+.flow-h-txt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.4;color:var(--ink);word-break:keep-all}
+.flow-h-txt span{display:block;font-size:11px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.flow-frame{margin:0 12px;background:#fff;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 1px 2px rgba(17,26,34,.06),0 14px 26px -22px rgba(17,26,34,.55);-webkit-tap-highlight-color:transparent}
+.flow-frame:active{transform:scale(.995)}
+.flow-frame:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.flow-frame picture{display:block}
+.flow-frame img{display:block;width:100%;height:auto;background:#fff}
+.flow-zoom{position:absolute;right:8px;bottom:8px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:#16405a;background:rgba(255,255,255,.94);border:1px solid #b9cbd8;border-radius:100px;padding:4px 9px;box-shadow:0 2px 8px rgba(17,26,34,.16)}
+.flow-steps{display:flex;align-items:center;justify-content:center;gap:2px;padding:10px 10px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.flow-step{flex:0 1 auto;display:inline-flex;align-items:center;font-size:clamp(10px,2.85vw,11.5px);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--ink);white-space:nowrap}
+.flow-step i{font-style:normal;color:var(--blue);margin-right:2px}
+.flow-arrow{flex:none;color:var(--line-2);font-size:11px;font-weight:700;padding:0 2px}
+.flow-line{margin:0;padding:3px 13px 12px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:var(--terra-deep);word-break:keep-all}
+
+/* ---------- 📖 현장 용어 사전 · 방문 준비물 ---------- */
+.gloss{margin:12px 0 0;border:1px solid var(--blue);border-radius:var(--r);background:linear-gradient(135deg,var(--blue-soft) 0%,var(--bg-2) 72%);box-shadow:var(--shadow);overflow:hidden}
+.gloss summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 13px;min-height:52px;-webkit-tap-highlight-color:transparent}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-radius:var(--r)}
+.gloss-ico{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--bg-2);border:1px solid var(--blue)}
+.gloss-sum{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.gloss-sum b{font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.4;color:var(--ink);word-break:keep-all}
+.gloss-sum span{font-size:11px;line-height:1.45;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gloss-toggle{flex:none;font-size:11px;font-weight:700;color:var(--blue);white-space:nowrap}
+.gloss-toggle::after{content:"펼치기"}
+.gloss[open] .gloss-toggle::after{content:"접기"}
+.gloss summary .chev{width:14px;height:14px;flex:none;color:var(--blue);transition:transform .2s}
+.gloss[open] summary .chev{transform:rotate(90deg)}
+.gloss-body{padding:2px 13px 13px;border-top:1px dashed var(--line-2);display:flex;flex-direction:column;gap:8px}
+.gloss-h{align-self:flex-start;margin-top:7px;display:inline-flex;align-items:center;gap:5px;color:var(--stl-ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.45;padding:2px 9px 3px;border-radius:6px;border-bottom:2px solid var(--stl-bar);background:linear-gradient(180deg,var(--stl-bg-b) 0%,var(--stl-bg-a) 100%)}
+.kit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:359.98px){.kit-grid{grid-template-columns:1fr}}
+.kit{display:flex;align-items:flex-start;gap:7px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.kit-i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--blue-soft);border:1px solid var(--blue);color:var(--blue);font-style:normal;font-family:var(--font-mono);font-size:9px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.kit-t{min-width:0}
+.kit-t b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--ink);word-break:keep-all}
+.kit-t span{display:block;font-size:10.5px;line-height:1.45;color:var(--ink-2);margin-top:1px;word-break:keep-all}
+.term-list{border:1px solid var(--line);border-radius:11px;background:var(--bg-2);overflow:hidden}
+.term{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-bottom:1px dashed var(--line)}
+.term:last-child{border-bottom:0}
+.term b{flex:none;width:92px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.5;color:var(--blue);word-break:keep-all}
+.term span{flex:1;min-width:0;font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+@media (max-width:359.98px){.term{flex-direction:column;gap:1px}.term b{width:auto}}
+
+/* ---------- 💡 기억하세요 (핵심 공정 강조) ---------- */
+:root{--rem-bg:#fff4c9;--rem-line:#dfa21a;--rem-ink:#7a4a00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rem-bg:#3a3015;--rem-line:#c9972c;--rem-ink:#ffd67a}}
+:root[data-theme="dark"]{--rem-bg:#3a3015;--rem-line:#c9972c;--rem-ink:#ffd67a}
+.m-rem{display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--rem-line);border-left:5px solid var(--rem-line);border-radius:11px;background:var(--rem-bg);padding:9px 11px 10px}
+.m-rem b{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--rem-ink)}
+.m-rem p{font-size:12.5px;font-weight:700;line-height:1.55;color:var(--ink);word-break:keep-all}
+
+/* ---------- 🧮 자재 물량 간단 계산기 ---------- */
+.qty{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);box-shadow:var(--shadow);overflow:hidden}
+.qty summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 13px;min-height:52px;-webkit-tap-highlight-color:transparent}
+.qty summary::-webkit-details-marker{display:none}
+.qty summary:focus-visible{outline:2px solid var(--terra);outline-offset:-3px;border-radius:var(--r)}
+.qty-ico{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--bg-2);border:1px solid var(--terra)}
+.qty-sum{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.qty-sum b{font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.4;color:var(--ink);word-break:keep-all}
+.qty-sum span{font-size:11px;line-height:1.45;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qty-toggle{flex:none;font-size:11px;font-weight:700;color:var(--terra-deep);white-space:nowrap}
+.qty-toggle::after{content:"펼치기"}
+.qty[open] .qty-toggle::after{content:"접기"}
+.qty summary .chev{width:14px;height:14px;flex:none;color:var(--terra-deep);transition:transform .2s}
+.qty[open] summary .chev{transform:rotate(90deg)}
+.qty-body{padding:14px;border-top:1px dashed var(--line-2);display:flex;flex-direction:column;gap:14px}
+.qty-body .field + .field{margin-top:0}
+.qty-conv{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.qty-row{display:flex;gap:8px;align-items:stretch}
+.qty-row input[type=number]{flex:1;min-width:0;font-family:var(--font-mono);font-size:17px;font-weight:600;text-align:right;padding:10px 12px}
+.qty-unit{grid-template-columns:1fr 1fr;width:124px;flex:none}
+.qty-mat{grid-template-columns:repeat(4,1fr)}
+.qty-out{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 13px 13px;position:relative;overflow:hidden}
+.qty-out::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--terra),var(--blue))}
+.qty-out-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qty-out-head b{font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--terra-deep)}
+.qty-out-head span{font-size:10.5px;color:var(--ink-3);line-height:1.4}
+.qty-big{font-family:var(--font-mono);font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1.2;color:var(--ink);margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.qty-sub{font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.qty-calc{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all;font-variant-numeric:tabular-nums}
+.qty-combo{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--blue);line-height:1.5;word-break:keep-all}
+.qty-note{font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
 </style>
 </head>
 <body>
@@ -935,6 +1024,73 @@ body.locked{overflow:hidden}
             <li><i>4</i><div><strong>예산·지출까지 한곳에서 관리</strong><em>건축비 계산기와 현장 지출 장부를 같은 앱에서 씁니다.</em></div></li>
           </ol>
           <p class="why-foot"><b>30초 사용법</b> 항목을 누르면 도해·팁·세부 점검과 💬 시공사에 물어볼 한마디가 열립니다.</p>
+        </div>
+      </details>
+      <section class="flow" id="flowCard" aria-labelledby="flowTitle">
+        <div class="flow-h">
+          <span class="flow-ico" aria-hidden="true">🗺️</span>
+          <div class="flow-h-txt">
+            <b id="flowTitle">전체 공정 순서 한눈에 보기</b>
+            <span>준비부터 준공까지 4단계가 이어서 흐릅니다</span>
+          </div>
+        </div>
+        <figure class="flow-frame" role="button" tabindex="0" data-ill="process-overview" data-title="전체 공정 순서 · 준비부터 준공까지" aria-label="전체 공정 순서 단면 그림 크게 보기">
+          <picture><source type="image/webp" srcset="img/process-overview.webp"><img src="img/process-overview.jpg" alt="준비·기초, 골조·지붕, 설비·방수·전기·단열, 마감·준공으로 이어지는 집짓기 전체 공정 단면 일러스트" width="1600" height="505" loading="lazy" decoding="async"></picture>
+          <span class="flow-zoom">🔍 눌러서 크게 보기</span>
+        </figure>
+        <div class="flow-steps" aria-label="공정 순서">
+          <span class="flow-step"><i>①</i> 준비·기초</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><i>②</i> 골조·지붕</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><i>③</i> 설비·단열</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><i>④</i> 마감·준공</span>
+        </div>
+        <p class="flow-line">앞 공정이 뒤 공정의 바탕이에요: 순서가 품질이에요</p>
+      </section>
+      <details class="gloss" id="glossary">
+        <summary>
+          <span class="gloss-ico" aria-hidden="true">📖</span>
+          <span class="gloss-sum">
+            <b>현장 용어 사전 · 방문 준비물</b>
+            <span>현장에서 자주 듣는 용어 20개 · 준비물 8가지</span>
+          </span>
+          <span class="gloss-toggle" aria-hidden="true"></span>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="gloss-body">
+          <div class="gloss-h">🧰 현장 방문 준비물</div>
+          <div class="kit-grid">
+            <div class="kit"><i class="kit-i">1</i><div class="kit-t"><b>5m 줄자</b><span>문짝·창 크기와 전체 치수</span></div></div>
+            <div class="kit"><i class="kit-i">2</i><div class="kit-t"><b>레이저 거리측정기</b><span>긴 벽·층고를 혼자 잴 때</span></div></div>
+            <div class="kit"><i class="kit-i">3</i><div class="kit-t"><b>수평자</b><span>수평·수직과 문틀 휘어짐</span></div></div>
+            <div class="kit"><i class="kit-i">4</i><div class="kit-t"><b>마스킹테이프 · 유성매직</b><span>하자 위치 표시와 메모</span></div></div>
+            <div class="kit"><i class="kit-i">5</i><div class="kit-t"><b>손전등</b><span>어두운 천장·배관·다용도실</span></div></div>
+            <div class="kit"><i class="kit-i">6</i><div class="kit-t"><b>휴대폰 카메라</b><span>시공 사진과 날짜 기록</span></div></div>
+            <div class="kit"><i class="kit-i">7</i><div class="kit-t"><b>도면 · 체크리스트 인쇄본</b><span>도면과 현장을 눈으로 대조</span></div></div>
+            <div class="kit"><i class="kit-i">8</i><div class="kit-t"><b>장갑 · 안전화</b><span>못·날카로운 자재로부터 보호</span></div></div>
+          </div>
+          <div class="gloss-h">📚 필수 건축·인테리어 용어 사전</div>
+          <div class="term-list">
+            <div class="term"><b>거푸집 · 유로폼</b><span>콘크리트가 굳기 전 모양을 잡아 주는 틀. 유로폼은 합판을 붙여 여러 번 쓰는 거푸집이에요.</span></div>
+            <div class="term"><b>피복두께</b><span>철근에서 콘크리트 겉면까지의 두께. 얇으면 철근이 녹슬어요(기초 75~80mm).</span></div>
+            <div class="term"><b>레미콘 · 슬럼프</b><span>공장에서 섞어 트럭으로 오는 콘크리트. 슬럼프는 묽기(유동성)를 재는 값이에요.</span></div>
+            <div class="term"><b>양생</b><span>콘크리트가 강도를 낼 때까지 수분·온도를 지켜 주는 기간(보통 5~7일).</span></div>
+            <div class="term"><b>비드법 · 압출법 단열재</b><span>스티로폼 알갱이를 뭉친 비드법(EPS), 더 촘촘해 물을 덜 먹는 압출법(XPS).</span></div>
+            <div class="term"><b>열교 · 결로</b><span>단열이 끊겨 열이 새는 곳이 열교, 겨울에 차가운 면에 물방울·곰팡이가 생기는 게 결로예요.</span></div>
+            <div class="term"><b>방습층</b><span>수증기가 단열재로 들어가지 못하게 막는 비닐막. 이음은 100mm 이상 겹쳐요.</span></div>
+            <div class="term"><b>담수시험</b><span>욕실·지붕에 물을 가둬 두고 새는지 보는 시험. 보통 48시간 채워 둬요.</span></div>
+            <div class="term"><b>조적 · 인방</b><span>벽돌을 쌓는 일이 조적, 창·문 위에서 벽돌을 받치는 부재가 인방이에요.</span></div>
+            <div class="term"><b>달대볼트</b><span>천장틀을 슬라브에 매달아 고정하는 볼트. 벽 주변 150mm·중간 900mm 간격.</span></div>
+            <div class="term"><b>V커팅</b><span>석고보드 이음에 V자 홈을 내 퍼티가 벌어지지 않게 하는 작업이에요.</span></div>
+            <div class="term"><b>기성금</b><span>공정이 끝난 만큼 주는 공사비. 감리 확인서와 공정 사진을 보고 지급해요.</span></div>
+            <div class="term"><b>유보금 · 하자보수보증금</b><span>잔금에서 5~10%를 떼어 하자 보수 기간 동안 맡겨 두는 돈이에요.</span></div>
+            <div class="term"><b>슬리브</b><span>배관·전선이 벽·바닥을 통과할 때 미리 넣어 두는 관이에요.</span></div>
+            <div class="term"><b>앵커볼트 · 토대</b><span>기초에 박아 목구조 벽을 잡아 주는 볼트와 그 위에 놓는 첫 목재예요.</span></div>
+            <div class="term"><b>서까래 · 장선</b><span>지붕을 받치는 목재가 서까래, 바닥을 받치는 목재가 장선이에요.</span></div>
+            <div class="term"><b>창호 · 기밀</b><span>창과 문이 창호, 바람이 새지 않는 정도가 기밀이에요.</span></div>
+            <div class="term"><b>사춤 · 코킹</b><span>창틀 주변 틈을 몰탈로 메우는 게 사춤, 실리콘으로 막는 게 코킹이에요.</span></div>
+            <div class="term"><b>수압테스트</b><span>배관에 1.0MPa 압력을 60분 넣어 새는 곳이 없는지 보는 시험이에요.</span></div>
+            <div class="term"><b>사용승인(준공검사)</b><span>공사가 도면대로 끝났는지 구청이 확인해 주는 절차. 받아야 건물을 쓸 수 있어요.</span></div>
+          </div>
         </div>
       </details>
       <div class="prog-wrap">
@@ -1024,6 +1180,50 @@ body.locked{overflow:hidden}
     </div>
 
     <div class="card premium" id="premium"></div>
+
+    <details class="qty" id="matCalc">
+      <summary>
+        <span class="qty-ico" aria-hidden="true">🧮</span>
+        <span class="qty-sum">
+          <b>자재 물량 간단 계산기 · 여유율 포함</b>
+          <span>타일·마루·도배·페인트 필요 수량을 바로 계산</span>
+        </span>
+        <span class="qty-toggle" aria-hidden="true"></span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="qty-body">
+        <div class="field">
+          <div class="field-h">
+            <label for="matArea">시공 면적</label>
+            <span class="qty-conv" id="matAreaConv">= 66.1㎡ · 20.0평</span>
+          </div>
+          <div class="qty-row">
+            <input id="matArea" type="number" inputmode="decimal" min="0.1" step="0.1" value="20" placeholder="예: 20" aria-label="시공 면적">
+            <div class="seg qty-unit" id="matUnit" role="group" aria-label="면적 단위">
+              <button class="seg-btn" type="button" data-unit="pyeong" aria-pressed="true">평</button>
+              <button class="seg-btn" type="button" data-unit="m2" aria-pressed="false">㎡</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-h"><span class="lbl">자재 종류</span></div>
+          <div class="seg qty-mat" id="matKind" role="group" aria-label="자재 종류 선택">
+            <button class="seg-btn" type="button" data-mat="tile" aria-pressed="true">타일</button>
+            <button class="seg-btn" type="button" data-mat="floor" aria-pressed="false">마루</button>
+            <button class="seg-btn" type="button" data-mat="paper" aria-pressed="false">도배</button>
+            <button class="seg-btn" type="button" data-mat="paint" aria-pressed="false">페인트</button>
+          </div>
+        </div>
+        <div class="qty-out" aria-live="polite">
+          <div class="qty-out-head"><b id="matKindName">타일</b><span id="matSpec">300×300 · 1박스 10장 = 0.9㎡</span></div>
+          <div class="qty-big" id="matResult">—</div>
+          <div class="qty-sub" id="matSub"></div>
+          <div class="qty-calc" id="matCalcLine"></div>
+          <div class="qty-combo" id="matCombo"></div>
+        </div>
+        <p class="qty-note">* 현장 모양·타일 규격·무늬 맞춤에 따라 달라지는 참고용 개산 기준입니다.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ============ TAB 3 ============ -->
@@ -1903,7 +2103,8 @@ body.locked{overflow:hidden}
     'waterproof':    { cap:'단면 · 방수층과 담수시험 48시간',      h:900 },
     'deck-footing':  { cap:'단면 · 주춧돌과 앙카',                h:892 },
     'deck-frame':    { cap:'평면 · 멍에·장선 400 간격과 직각',    h:812 },
-    'deck-board':    { cap:'상세 · 데크 상판 5mm 유격과 나사',     h:786 }
+    'deck-board':    { cap:'상세 · 데크 상판 5mm 유격과 나사',     h:786 },
+    'process-overview': { cap:'전체 공정 순서 · 준비부터 준공까지', h:505 }
   };
   var ILL_MAP = {
     '1.7':  ['permit'],
@@ -1921,6 +2122,19 @@ body.locked{overflow:hidden}
     '3.9':  ['finish-gypsum'],
     '3.10': ['finish-gypsum'],
     '4.8':  ['deck-footing', 'deck-frame', 'deck-board']
+  };
+
+  /* ================= 💡 기억하세요 (핵심 공정 8곳) ================= */
+  /* 순서가 뒤바뀌면 하자가 나는 공정에만 선별해 노란 강조 박스로 보여준다. */
+  var REMEMBER = {
+    '1.10': '철거·지장물은 손대기 전에 확인! 내력벽은 절대로 허물면 안 되고, 석면이 의심되는 자재는 철거 전에 전문 업체 확인을 받으세요.',
+    '2.5': '콘크리트 타설 전이 마지막 기회예요. 설비·전기 슬리브와 지하 배관 위치를 도면과 맞춰 넣고, 사진으로 남긴 뒤 타설하세요.',
+    '2.6': '흙에 덮으면 다시 파야 해요. 지하 배관은 되메우기 전에 경로 사진과 통수시험으로 먼저 확인하세요.',
+    '3.2': '방수는 덮으면 끝이에요. 타일·마감을 붙이기 전에 배수구를 막고 48시간 담수시험을 반드시 통과하세요.',
+    '3.4': '창틀 주변 틈새는 폼 충진과 코킹으로 빈틈없이! 기밀 등급과 창호 주변 3단 방수까지 확인하세요.',
+    '3.8': '천장·벽 마감 전에 수압테스트(1.0MPa·60분)와 배수 시험을 끝내고, 배선·배관 위치를 사진으로 남기세요.',
+    '3.9': '천장틀을 짜기 전에 설비·배관·에어컨 선배관이 모두 끝났는지 확인! 수압테스트 전에 천장을 닫으면 다시 뜯어야 해요.',
+    '4.1': '도배와 바닥은 먼저가 아니에요! 석고 샌딩·목공·타일 컷팅처럼 먼지 나는 공정이 모두 끝난 뒤 맨 마지막에 하세요.'
   };
 
   var checked = {};
@@ -2020,6 +2234,10 @@ body.locked{overflow:hidden}
           }
         }
 
+        var rem = REMEMBER[st.id + '.' + (idx + 1)];
+        var remHTML = rem ?
+          '<div class="m-rem"><b><span aria-hidden="true">💡</span> 기억하세요</b><p>' + esc(rem) + '</p></div>' : '';
+
         var qHTML = it.q ?
           '<div class="q-box"><span class="q-lbl"><span class="q-emo" aria-hidden="true">💬</span> 시공사에 물어볼 한마디</span><p>' + esc(it.q) + '</p></div>' : '';
 
@@ -2037,6 +2255,7 @@ body.locked{overflow:hidden}
           '</div>' +
           '<div class="manual"><div class="manual-in"><div class="manual-pad">' +
             '<div class="m-head">집짓고 시공 매뉴얼</div>' +
+            remHTML +
             qHTML +
             illHTML +
             '<div class="m-row tip"><span class="m-lbl">TIP</span><p>' + esc(it.tip) + '</p></div>' +
@@ -2119,6 +2338,19 @@ body.locked{overflow:hidden}
     var f = e.target.closest ? e.target.closest('.ill-frame') : null;
     if(f){ e.preventDefault(); openZoom(f.getAttribute('data-ill'), f.getAttribute('data-title'), f); }
   });
+  (function initFlowCard(){
+    var card = document.getElementById('flowCard');
+    if(!card) return;
+    card.addEventListener('click', function(e){
+      var f = e.target.closest ? e.target.closest('.flow-frame') : null;
+      if(f) openZoom(f.getAttribute('data-ill'), f.getAttribute('data-title'), f);
+    });
+    card.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      var f = e.target.closest ? e.target.closest('.flow-frame') : null;
+      if(f){ e.preventDefault(); openZoom(f.getAttribute('data-ill'), f.getAttribute('data-title'), f); }
+    });
+  })();
 
   function toggleItem(it, row){
     var v = !checked[it.key];
@@ -2377,6 +2609,143 @@ body.locked{overflow:hidden}
       toast('예산을 ' + won(v.build) + '으로 설정했습니다');
       setTab('exp');
     });
+  })();
+
+  /* ================= 자재 물량 간단 계산기 ================= */
+  var MATS = {
+    tile:  { name:'타일',   spec:'300×300 · 1박스 10장 = 0.9㎡', per:0.9 },
+    floor: { name:'마루',   spec:'1박스 3.19㎡ (1,200×190 · 14장)', per:3.19 },
+    paper: { name:'도배',   spec:'실크벽지 1롤 1.06×15.6m = 16.5㎡', per:16.5 },
+    paint: { name:'페인트', spec:'1L로 1회 8㎡ · 2회 도장 기준', per:4 }
+  };
+  var PYEONG = 3.3058;
+  var WASTE = 0.10;
+  var mat = { area: 20, unit: 'pyeong', kind: 'tile' };
+
+  (function loadMat(){
+    var a = parseFloat(store.get('tantan_mat_area') || '');
+    if(a > 0 && a <= 5000) mat.area = a;
+    var u = store.get('tantan_mat_unit');
+    if(u === 'pyeong' || u === 'm2') mat.unit = u;
+    var k = store.get('tantan_mat_kind');
+    if(k && MATS[k]) mat.kind = k;
+  })();
+
+  function matM2(){ return mat.unit === 'pyeong' ? mat.area * PYEONG : mat.area; }
+
+  function fmtL(n){
+    return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
+  }
+
+  function renderMat(){
+    var uBtns = document.querySelectorAll('#matUnit .seg-btn');
+    for(var i=0;i<uBtns.length;i++){
+      uBtns[i].setAttribute('aria-pressed', uBtns[i].getAttribute('data-unit') === mat.unit ? 'true' : 'false');
+    }
+    var kBtns = document.querySelectorAll('#matKind .seg-btn');
+    for(var j=0;j<kBtns.length;j++){
+      kBtns[j].setAttribute('aria-pressed', kBtns[j].getAttribute('data-mat') === mat.kind ? 'true' : 'false');
+    }
+    var input = document.getElementById('matArea');
+    if(input && document.activeElement !== input){
+      var shown = String(Math.round(mat.area * 100) / 100);
+      if(input.value !== shown) input.value = shown;
+    }
+
+    var m2 = matM2();
+    var py = m2 / PYEONG;
+    var M = MATS[mat.kind];
+    document.getElementById('matKindName').textContent = M.name;
+    document.getElementById('matSpec').textContent = M.spec;
+
+    var conv = document.getElementById('matAreaConv');
+    var bigEl = document.getElementById('matResult');
+    var subEl = document.getElementById('matSub');
+    var calcEl = document.getElementById('matCalcLine');
+    var comboEl = document.getElementById('matCombo');
+    if(!(mat.area > 0)){
+      conv.textContent = '';
+      bigEl.textContent = '—';
+      subEl.textContent = '시공 면적을 입력하면 바로 계산돼요.';
+      calcEl.textContent = '';
+      comboEl.textContent = '';
+      return;
+    }
+    conv.textContent = '= ' + m2.toFixed(1) + '㎡ · ' + py.toFixed(1) + '평';
+
+    var need = m2 * (1 + WASTE);
+    if(mat.kind === 'paint'){
+      var liters = m2 * 2 * (1 + WASTE) / 8;
+      bigEl.textContent = fmtL(liters) + 'L';
+      subEl.textContent = '2회 도장 기준 · 여유율 10% 포함';
+      calcEl.textContent = m2.toFixed(1) + '㎡ × 2회 × 1.10 ÷ 8㎡/L = ' + fmtL(liters) + 'L';
+      var n18 = Math.floor(liters / 18), rem = liters - n18 * 18;
+      var n4 = Math.floor(rem / 4); rem -= n4 * 4;
+      var n1 = Math.ceil(rem);
+      var parts = [];
+      if(n18) parts.push('18L ' + n18 + '통');
+      if(n4) parts.push('4L ' + n4 + '통');
+      if(n1) parts.push('1L ' + n1 + '통');
+      comboEl.textContent = '구매 예: ' + parts.join(' + ');
+      return;
+    }
+
+    var count = Math.ceil(need / M.per);
+    var unit = mat.kind === 'paper' ? '롤' : '박스';
+    bigEl.textContent = count + unit;
+    if(mat.kind === 'tile'){
+      subEl.textContent = '타일 ' + (count * 10) + '장 · 1박스 0.9㎡ 기준';
+      calcEl.textContent = m2.toFixed(1) + '㎡ × 1.10 = ' + need.toFixed(1) + '㎡ ÷ 0.9㎡ = ' + (need / M.per).toFixed(1) + ' → ' + count + '박스';
+      comboEl.textContent = '여유율 10% 포함 · 최소 ' + count + '박스 이상 발주하세요';
+    } else if(mat.kind === 'floor'){
+      subEl.textContent = '약 ' + (need / PYEONG).toFixed(1) + '평분 · 1박스 3.19㎡ 기준';
+      calcEl.textContent = m2.toFixed(1) + '㎡ × 1.10 = ' + need.toFixed(1) + '㎡ ÷ 3.19㎡ = ' + (need / M.per).toFixed(1) + ' → ' + count + '박스';
+      comboEl.textContent = '여유율 10% 포함 · 자투리·불량분까지 계산';
+    } else {
+      subEl.textContent = '실크벽지 1롤 16.5㎡ 기준';
+      calcEl.textContent = m2.toFixed(1) + '㎡ × 1.10 = ' + need.toFixed(1) + '㎡ ÷ 16.5㎡ = ' + (need / M.per).toFixed(1) + ' → ' + count + '롤';
+      comboEl.textContent = '무늬 맞춤 벽지는 여유율을 15~20%로 더 잡으세요';
+    }
+  }
+
+  (function initMatUI(){
+    var input = document.getElementById('matArea');
+    input.addEventListener('input', function(){
+      var v = parseFloat(this.value);
+      mat.area = isFinite(v) ? v : 0;
+      renderMat();
+    });
+    input.addEventListener('change', function(){
+      store.set('tantan_mat_area', String(mat.area));
+    });
+
+    var uBtns = document.querySelectorAll('#matUnit .seg-btn');
+    for(var i=0;i<uBtns.length;i++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          var next = btn.getAttribute('data-unit');
+          if(next === mat.unit) return;
+          if(mat.area > 0){
+            mat.area = next === 'm2' ? Math.round(mat.area * PYEONG * 10) / 10 : Math.round(mat.area / PYEONG * 10) / 10;
+          }
+          mat.unit = next;
+          store.set('tantan_mat_unit', mat.unit);
+          store.set('tantan_mat_area', String(mat.area));
+          renderMat();
+        });
+      })(uBtns[i]);
+    }
+
+    var kBtns = document.querySelectorAll('#matKind .seg-btn');
+    for(var j=0;j<kBtns.length;j++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          mat.kind = btn.getAttribute('data-mat');
+          store.set('tantan_mat_kind', mat.kind);
+          renderMat();
+        });
+      })(kBtns[j]);
+    }
   })();
 
   /* ================= premium ================= */
@@ -2903,6 +3272,7 @@ body.locked{overflow:hidden}
   })();
   refreshProgress();
   renderCalc();
+  renderMat();
   renderExpenses();
 
   (function bootTab(){
